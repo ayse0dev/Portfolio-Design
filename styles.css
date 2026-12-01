@@ -269,22 +269,15 @@ main, .footer { position: relative; z-index: 1; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .portrait {
-  position: relative; z-index: 2; width: 100%; max-width: 600px; aspect-ratio: 1; cursor: crosshair;
+  position: relative; z-index: 2; width: 100%; max-width: 600px; aspect-ratio: 1;
   -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
-.portrait__pixel, .portrait__hd { position: absolute; inset: 0; width: 100%; height: 100%; }
 .portrait__hd {
+  position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: contain; object-position: bottom;
   filter: drop-shadow(0 0 2px rgba(0, 255, 65, .9)) drop-shadow(0 0 14px rgba(0, 255, 65, .35));
-  transition: opacity .3s steps(4);
 }
-.portrait__pixel {
-  image-rendering: pixelated; opacity: 0; transition: opacity .3s steps(4);
-  filter: drop-shadow(4px 0 0 var(--magenta)) drop-shadow(-4px 0 0 var(--green));
-}
-.portrait.has-pixel:hover .portrait__pixel { opacity: 1; }
-.portrait.has-pixel:hover .portrait__hd { opacity: 0; }
 .portrait__badge {
   position: absolute; top: 18%; right: 12%; z-index: 3;
   font-family: var(--pixel); font-size: 10px; background: var(--magenta); color: var(--bg-deep); padding: 6px 7px;

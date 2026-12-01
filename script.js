@@ -89,43 +89,6 @@
   pause.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeMenu); });
   pause.addEventListener("click", function (e) { if (e.target === pause) closeMenu(); });
 
-  /* ---------- Pixel-art portrait ---------- */
-  (function pixelPortrait() {
-    var wrap = document.querySelector(".portrait");
-    var canvas = wrap.querySelector(".portrait__pixel");
-    var img = wrap.querySelector(".portrait__hd");
-    var RES = 72;
-
-    function draw() {
-      try {
-        // The photo is a transparent cut-out, so downscale it and blow it back up with hard pixels
-        var small = document.createElement("canvas");
-        small.width = RES; small.height = RES;
-        var sctx = small.getContext("2d");
-        sctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, 0, 0, RES, RES);
-
-        // Snap soft edges to fully on/off so the outline reads as pixel art (needs same-origin pixels)
-        try {
-          var data = sctx.getImageData(0, 0, RES, RES);
-          var p = data.data;
-          for (var k = 3; k < p.length; k += 4) p[k] = p[k] > 110 ? 255 : 0;
-          sctx.putImageData(data, 0, 0);
-        } catch (e) { /* file:// pages can't read pixels; keep the soft edges */ }
-
-        var ctx = canvas.getContext("2d");
-        ctx.imageSmoothingEnabled = false;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(small, 0, 0, RES, RES, 0, 0, canvas.width, canvas.height);
-        wrap.classList.add("has-pixel");
-      } catch (e) {
-        wrap.classList.remove("has-pixel");
-      }
-    }
-
-    if (img.complete && img.naturalWidth) draw();
-    else img.addEventListener("load", draw);
-  })();
-
   /* ---------- Typing effect ---------- */
   var typed = document.querySelector(".typed");
   if (typed && !reduceMotion) {
