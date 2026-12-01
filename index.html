@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ROJID.EXE | Rojid S. Mendoza</title>
+  <meta name="description" content="Portfolio of Rojid S. Mendoza, freelance programmer, editor and customer service professional from Quezon City, Philippines." />
+  <meta name="theme-color" content="#1A1A2E" />
+  <link rel="icon" href="assets/profile.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Restore the CRT effect preference before first paint
+    (function () {
+      try {
+        if (localStorage.getItem("crt") === "off") document.documentElement.classList.add("crt-off");
+        if (localStorage.getItem("fights") === "off") document.documentElement.classList.add("fights-off");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Boot screen (shown once per visit) -->
+  <div class="boot" aria-hidden="true" hidden>
+    <div class="boot__screen">
+      <pre class="boot__log"></pre>
+      <p class="boot__press blink">PRESS ANY KEY TO START</p>
+    </div>
+  </div>
+
+  <!-- Background battles (drawn by fx.js) -->
+  <canvas class="battle" aria-hidden="true"></canvas>
+
+  <!-- CRT overlay: scanlines + vignette -->
+  <div class="crt" aria-hidden="true"></div>
+
+  <!-- HUD / navigation -->
+  <header class="hud">
+    <div class="hud__inner">
+      <a href="#home" class="hud__logo" aria-label="ROJID.EXE, back to top">ROJID<span>.EXE</span></a>
+
+      <nav class="hud__nav" aria-label="Main">
+        <a href="#about">PLAYER</a>
+        <a href="#quests">QUESTS</a>
+        <a href="#levels">LEVELS</a>
+        <a href="#inventory">ITEMS</a>
+        <a href="#trophies">TROPHIES</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+
+      <div class="hud__right">
+        <div class="hud__score" aria-hidden="true">
+          <span class="hud__label">SCORE</span>
+          <span class="hud__value" id="score">000000</span>
+        </div>
+        <button type="button" class="vs-toggle" aria-pressed="true" title="Toggle background battles">VS <span>ON</span></button>
+        <button type="button" class="crt-toggle" aria-pressed="true" title="Toggle CRT scanlines">CRT <span>ON</span></button>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="pause-menu">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile pause menu -->
+  <div class="pause" id="pause-menu" hidden>
+    <div class="pause__box">
+      <p class="pause__title">PAUSED</p>
+      <nav aria-label="Menu">
+        <a href="#home">HOME</a>
+        <a href="#about">PLAYER</a>
+        <a href="#quests">QUESTS</a>
+        <a href="#levels">LEVELS</a>
+        <a href="#inventory">ITEMS</a>
+        <a href="#trophies">TROPHIES</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+      <button type="button" class="pause__resume">RESUME</button>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ===== HERO: Player select ===== -->
+    <section class="hero" id="home">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="tag tag--green">&#9658; PLAYER 1 READY</p>
+          <h1 class="hero__name glitch" data-text="ROJID S. MENDOZA">ROJID S. MENDOZA</h1>
+          <p class="hero__type">
+            <span class="prompt">C:\&gt;</span>
+            <span class="typed" data-words="freelance programmer|editor|customer service pro|database wrangler">freelance programmer</span><span class="cursor" aria-hidden="true">_</span>
+          </p>
+          <p class="hero__bio">
+            BS Information Technology student at Bestlink College of the Philippines.
+            I build and manage database-driven systems, review documents with a sharp eye,
+            and help people through clear, friendly communication.
+          </p>
+          <div class="hero__actions">
+            <a href="#levels" class="px-btn px-btn--green">&#9658; PRESS START</a>
+            <a href="#contact" class="px-btn px-btn--magenta">INSERT COIN</a>
+          </div>
+        </div>
+
+        <aside class="card-select" aria-label="Player card">
+          <div class="portrait" title="Hover to switch to HD">
+            <canvas class="portrait__pixel" width="320" height="320" aria-hidden="true"></canvas>
+            <img class="portrait__hd" src="assets/profile.png" alt="Portrait of Rojid S. Mendoza" width="600" height="600" />
+            <span class="portrait__badge">P1</span>
+          </div>
+          <dl class="stats">
+            <div><dt>NAME</dt><dd>Rojid S. Mendoza</dd></div>
+            <div><dt>CLASS</dt><dd>Programmer / Editor / Support</dd></div>
+            <div><dt>GUILD</dt><dd>Bestlink College · BSIT</dd></div>
+            <div><dt>BASE</dt><dd>Quezon City, PH</dd></div>
+            <div><dt>STATUS</dt><dd class="status"><span class="dot blink"></span>Open for freelance work</dd></div>
+          </dl>
+        </aside>
+      </div>
+      <div class="grid-floor" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===== ABOUT: Player profile ===== -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__kicker">STAGE 01 · About me</p>
+          <h2 class="section__title">PLAYER PROFILE</h2>
+        </header>
+
+        <div class="about">
+          <div class="term">
+            <div class="term__bar"><span>about_me.txt</span><span class="term__dots" aria-hidden="true">■ ■ ■</span></div>
+            <div class="term__body">
+              <p><span class="prompt">&gt;</span> cat about_me.txt</p>
+              <p>
+                I'm an IT student and freelancer with a background in
+                <mark>Accounting and Business Management</mark>. That mix helps me understand both
+                the technical side of a system and the business needs behind it.
+              </p>
+              <p>
+                I enjoy managing records, writing SQL queries, and keeping data accurate and consistent.
+                I've supported corporate clients as a customer advisor and reviewed documents as a
+                business analyst, so I care a lot about clarity, accuracy, and good communication.
+              </p>
+              <p><span class="prompt">&gt;</span> <span class="cursor" aria-hidden="true">_</span></p>
+            </div>
+          </div>
+
+          <div class="saves">
+            <h3 class="saves__title">SAVE FILES <small>Education</small></h3>
+            <ol class="saves__list">
+              <li class="save save--active">
+                <span class="save__slot">SLOT 1</span>
+                <span class="save__name">BS Information Technology</span>
+                <span class="save__meta">Bestlink College of the Philippines</span>
+                <span class="save__foot"><span>2023 – PRESENT</span><span class="pill pill--green">IN PROGRESS</span></span>
+              </li>
+              <li class="save">
+                <span class="save__slot">SLOT 2</span>
+                <span class="save__name">Accounting and Business Management</span>
+                <span class="save__meta">Dr. Carlos S. Lanting College</span>
+                <span class="save__foot"><span>LAST ATTENDED 2023</span><span class="pill">SAVED</span></span>
+              </li>
+              <li class="save">
+                <span class="save__slot">SLOT 3</span>
+                <span class="save__name">High School</span>
+                <span class="save__meta">Holy Child Academy</span>
+                <span class="save__foot"><span>2019</span><span class="pill pill--magenta">CLEARED</span></span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE: Quest log ===== -->
+    <section class="section" id="quests">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__kicker">STAGE 02 · Work experience</p>
+          <h2 class="section__title">QUEST LOG</h2>
+        </header>
+
+        <div class="quests">
+          <article class="quest">
+            <div class="quest__top">
+              <span class="quest__no">QUEST 03</span>
+              <span class="pill pill--green blink-soft">ACTIVE</span>
+            </div>
+            <h3 class="quest__role">Business Analyst</h3>
+            <p class="quest__where">Education and Scholar Management System</p>
+            <p class="quest__time">2026 – 2027</p>
+            <ul class="objectives">
+              <li>Review, examine and analyze documents for accuracy, completeness and consistency.</li>
+              <li>Identify key details, organize data and check for errors.</li>
+              <li>Evaluate document content to support record management and decision-making.</li>
+            </ul>
+            <p class="quest__reward"><span>REWARDS</span> Document Analysis · Data Organization · QA</p>
+          </article>
+
+          <article class="quest">
+            <div class="quest__top">
+              <span class="quest__no">QUEST 02</span>
+              <span class="pill pill--magenta">COMPLETE</span>
+            </div>
+            <h3 class="quest__role">Customer Advisor II</h3>
+            <p class="quest__where">Smart Supply Chain and Procurement Management</p>
+            <p class="quest__time">2025 – 2026</p>
+            <ul class="objectives">
+              <li>Assisted corporate clients with inquiries, concerns and account-related needs.</li>
+              <li>Maintained positive client relationships through clear communication and timely help.</li>
+              <li>Solved problems effectively while handling multiple tasks at once.</li>
+            </ul>
+            <p class="quest__reward"><span>REWARDS</span> Client Support · Communication · Problem-Solving</p>
+          </article>
+
+          <article class="quest">
+            <div class="quest__top">
+              <span class="quest__no">QUEST 01</span>
+              <span class="pill pill--magenta">COMPLETE</span>
+            </div>
+            <h3 class="quest__role">Database Management</h3>
+            <p class="quest__where">Point of Sale System</p>
+            <p class="quest__time">2024 – 2025</p>
+            <ul class="objectives">
+              <li>Managed records and performed data manipulation using MySQL and SQLyog.</li>
+              <li>Created, organized and maintained databases for efficient storage and retrieval.</li>
+              <li>Applied database concepts, SQL queries and relational database structures.</li>
+            </ul>
+            <p class="quest__reward"><span>REWARDS</span> MySQL · SQLyog · SQL · Relational DB</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS: Level select ===== -->
+    <section class="section" id="levels">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__kicker">STAGE 03 · Projects</p>
+          <h2 class="section__title">LEVEL SELECT</h2>
+        </header>
+
+        <div class="levels">
+          <button type="button" class="level" data-group="projects" data-index="0">
+            <span class="level__screen">
+              <span class="level__world">WORLD 1-1</span>
+              <svg class="level__icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M2 3h4v1h4V3h4v10h-4v-1H6v1H2zM3 4v8h2V4zm4 1v6h2V5zm4-1v8h2V4z"/></svg>
+              <span class="level__play">&#9658; PLAY</span>
+            </span>
+            <span class="level__info">
+              <span class="level__name">Campus Navigator</span>
+              <span class="level__desc">A guide that helps students and visitors find their way around campus.</span>
+              <span class="level__meta"><span>OCT 2023</span><span>Bestlink College of the Philippines</span></span>
+            </span>
+          </button>
+
+          <button type="button" class="level" data-group="projects" data-index="1">
+            <span class="level__screen">
+              <span class="level__world">WORLD 1-2</span>
+              <svg class="level__icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M7 1h2v1h2v1h2v1h2v2h-1v4h-2V6h-1v4H5V6H4v4H2V6H1V4h2V3h2V2h2zm-3 10h8v1h1v2H3v-2h1z"/></svg>
+              <span class="level__play">&#9658; PLAY</span>
+            </span>
+            <span class="level__info">
+              <span class="level__name">Scholarship System</span>
+              <span class="level__desc">A system for managing scholarship records and applications.</span>
+              <span class="level__meta"><span>MAY 2025</span><span>Bestlink College of the Philippines</span></span>
+            </span>
+          </button>
+
+          <div class="level level--locked" aria-label="Next level, coming soon">
+            <span class="level__screen">
+              <span class="level__world">WORLD 1-3</span>
+              <svg class="level__icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 2h6v1h1v4h1v8H3V7h1V3h1zm1 2v3h4V4zm1 5v3h2V9z"/></svg>
+              <span class="level__play">LOCKED</span>
+            </span>
+            <span class="level__info">
+              <span class="level__name">Next project loading…</span>
+              <span class="level__desc">A new level is in development. Check back soon.</span>
+              <span class="level__meta"><span>??? ????</span></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS: Inventory ===== -->
+    <section class="section" id="inventory">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__kicker">STAGE 04 · Skills</p>
+          <h2 class="section__title">INVENTORY</h2>
+        </header>
+
+        <div class="legend">
+          <span><i class="sw sw--green"></i>TECH ITEM</span>
+          <span><i class="sw sw--magenta"></i>SKILL ITEM</span>
+        </div>
+
+        <ul class="items">
+          <li class="item item--tech"><span class="item__code">Sq</span><span class="item__name">SQL Querying</span></li>
+          <li class="item item--tech"><span class="item__code">My</span><span class="item__name">MySQL</span></li>
+          <li class="item item--tech"><span class="item__code">Yg</span><span class="item__name">SQLyog</span></li>
+          <li class="item item--tech"><span class="item__code">Db</span><span class="item__name">Database Management</span></li>
+          <li class="item item--tech"><span class="item__code">Dm</span><span class="item__name">Data Manipulation</span></li>
+          <li class="item item--tech"><span class="item__code">Rd</span><span class="item__name">Relational Databases</span></li>
+          <li class="item item--tech"><span class="item__code">Dr</span><span class="item__name">Document Review</span></li>
+          <li class="item item--soft"><span class="item__code">Cm</span><span class="item__name">Communication</span></li>
+          <li class="item item--soft"><span class="item__code">Tm</span><span class="item__name">Time Management</span></li>
+          <li class="item item--soft"><span class="item__code">Ps</span><span class="item__name">Problem-Solving</span></li>
+          <li class="item item--soft"><span class="item__code">Mt</span><span class="item__name">Multi-Tasking</span></li>
+          <li class="item item--soft"><span class="item__code">Co</span><span class="item__name">Collaboration</span></li>
+          <li class="item item--soft"><span class="item__code">Cs</span><span class="item__name">Customer Service</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== CERTIFICATES: Trophy room ===== -->
+    <section class="section" id="trophies">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__kicker">STAGE 05 · Certificates</p>
+          <h2 class="section__title">TROPHY ROOM</h2>
+        </header>
+
+        <div class="trophies">
+          <button type="button" class="trophy" data-group="certs" data-index="0">
+            <span class="trophy__banner">&#9733; ACHIEVEMENT UNLOCKED</span>
+            <span class="trophy__img"><img src="assets/cert-dtima.jpg" alt="Certificate of Completion awarded to Rojid S. Mendoza" loading="lazy" /></span>
+            <span class="trophy__name">Digital Transformation in Information Management Associate Course</span>
+            <span class="trophy__meta">Singapore Institute of Multidisciplinary Professions · Oct 2, 2026</span>
+          </button>
+
+          <button type="button" class="trophy" data-group="certs" data-index="1">
+            <span class="trophy__banner">&#9733; ACHIEVEMENT UNLOCKED</span>
+            <span class="trophy__img trophy__img--cert">
+              <span class="mini-cert">
+                <span class="mini-cert__title">CERTIFICATE</span>
+                <span class="mini-cert__sub">OF ATTENDANCE</span>
+                <span class="mini-cert__name">Rojid Santos Mendoza</span>
+                <span class="mini-cert__event">Marketing ME Live</span>
+              </span>
+            </span>
+            <span class="trophy__name">Career Seminar: Marketing ME Live at Bestlink College of the Philippines</span>
+            <span class="trophy__meta">Jobs180.com · Oct 7, 2026</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT: Continue? ===== -->
+    <section class="section section--contact" id="contact">
+      <div class="wrap">
+        <div class="continue">
+          <p class="continue__title">CONTINUE?</p>
+          <p class="continue__count" aria-hidden="true"><span id="countdown">9</span></p>
+          <p class="continue__sub">Need a database, a system, an editor, or friendly support? Let's team up.</p>
+
+          <div class="term term--contact">
+            <div class="term__bar"><span>contact.sh</span><span class="term__dots" aria-hidden="true">■ ■ ■</span></div>
+            <div class="term__body">
+              <p><span class="prompt">&gt;</span> email&nbsp; <a href="mailto:rojidmendoza@gmail.com">rojidmendoza@gmail.com</a></p>
+              <p><span class="prompt">&gt;</span> phone&nbsp; <a href="tel:+639671974227">+63 967 197 4227</a></p>
+              <p><span class="prompt">&gt;</span> base&nbsp;&nbsp; Quezon City, Metro Manila</p>
+            </div>
+          </div>
+
+          <div class="continue__actions">
+            <a href="mailto:rojidmendoza@gmail.com" class="px-btn px-btn--green">&#9658; SEND MESSAGE</a>
+            <a href="tel:+639671974227" class="px-btn px-btn--magenta">CALL ME</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p class="footer__thanks">THANKS FOR PLAYING!</p>
+      <p>© <span id="year">2026</span> Rojid S. Mendoza · All rights reserved</p>
+      <a href="#home" class="footer__top">&#9650; BACK TO TOP</a>
+    </div>
+  </footer>
+
+  <!-- Viewer (CRT monitor modal) -->
+  <div class="viewer" role="dialog" aria-modal="true" aria-label="Preview" hidden>
+    <div class="viewer__box">
+      <div class="viewer__bar">
+        <span class="viewer__title"></span>
+        <button type="button" class="viewer__close" aria-label="Close">[X]</button>
+      </div>
+      <div class="viewer__stage"></div>
+      <div class="viewer__foot">
+        <p class="viewer__sub"></p>
+        <div class="viewer__nav">
+          <button type="button" class="px-btn px-btn--sm" data-step="-1" aria-label="Previous">&#9664;</button>
+          <button type="button" class="px-btn px-btn--sm" data-step="1" aria-label="Next">&#9654;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+  <script src="fx.js"></script>
+</body>
+</html>
