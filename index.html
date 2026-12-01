@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ROJID.EXE | Rojid S. Mendoza</title>
+  <title>Rojid S. Mendoza | Portfolio</title>
   <meta name="description" content="Portfolio of Rojid S. Mendoza, BS Information Technology student from Quezon City, Philippines, open for an IT internship." />
-  <meta name="theme-color" content="#1A1A2E" />
+  <meta name="theme-color" content="#c8102e" />
   <link rel="icon" href="assets/profile.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>
-    // Restore the CRT effect preference before first paint
+    // Restore saved effect preferences before first paint
     (function () {
       try {
         if (localStorage.getItem("crt") === "off") document.documentElement.classList.add("crt-off");
@@ -24,21 +24,22 @@
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <!-- Boot screen (shown once per visit) -->
+  <!-- Comic splash (shown once per visit) -->
   <div class="boot" aria-hidden="true" hidden>
     <div class="boot__screen">
+      <p class="boot__sfx">THWIP!</p>
       <pre class="boot__log"></pre>
-      <p class="boot__press blink">PRESS ANY KEY TO START</p>
+      <p class="boot__press">CLICK ANYWHERE TO SKIP</p>
     </div>
   </div>
 
   <!-- Background battles (drawn by fx.js) -->
   <canvas class="battle" aria-hidden="true"></canvas>
 
-  <!-- CRT overlay: scanlines + vignette -->
+  <!-- Halftone print overlay -->
   <div class="crt" aria-hidden="true"></div>
 
-  <!-- HUD / navigation -->
+  <!-- Top bar -->
   <header class="hud">
     <div class="hud__inner">
       <div class="hud__left">
@@ -48,55 +49,59 @@
 
       <div class="hud__right">
         <div class="hud__score" aria-hidden="true">
-          <span class="hud__label">SCORE</span>
+          <span class="hud__label">WEBS SLUNG</span>
           <span class="hud__value" id="score">000000</span>
         </div>
-        <button type="button" class="vs-toggle" aria-pressed="true" title="Toggle background battles">VS <span>ON</span></button>
-        <button type="button" class="crt-toggle" aria-pressed="true" title="Toggle CRT scanlines">CRT <span>ON</span></button>
+        <button type="button" class="vs-toggle" aria-pressed="true" title="Toggle background battles">FIGHTS <span>ON</span></button>
+        <button type="button" class="crt-toggle" aria-pressed="true" title="Toggle comic print dots">DOTS <span>ON</span></button>
         <button type="button" class="menu-btn" aria-expanded="false" aria-controls="pause-menu" aria-label="Open menu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile pause menu -->
+  <!-- Menu -->
   <div class="pause" id="pause-menu" hidden>
     <div class="pause__box">
-      <p class="pause__title">PAUSED</p>
+      <p class="pause__title">WHERE TO?</p>
       <nav aria-label="Menu">
         <a href="#home">HOME</a>
-        <a href="#about">PLAYER</a>
-        <a href="#quests">QUESTS</a>
-        <a href="#levels">LEVELS</a>
-        <a href="#inventory">ITEMS</a>
-        <a href="#trophies">TROPHIES</a>
+        <a href="#about">ORIGIN STORY</a>
+        <a href="#quests">MISSIONS</a>
+        <a href="#levels">CASE FILES</a>
+        <a href="#inventory">UTILITY BELT</a>
+        <a href="#trophies">HALL OF FAME</a>
         <a href="#contact">CONTACT</a>
       </nav>
-      <button type="button" class="pause__resume">RESUME</button>
+      <button type="button" class="pause__resume">CLOSE</button>
     </div>
   </div>
 
   <main id="main">
-    <!-- ===== HERO: Player select ===== -->
+    <!-- ===== HERO ===== -->
     <section class="hero" id="home">
+      <div class="hero__web hero__web--tl" aria-hidden="true"></div>
+      <div class="hero__web hero__web--br" aria-hidden="true"></div>
+
       <div class="hero__grid">
         <!-- Left: greeting -->
         <div class="hero__intro">
+          <p class="caption">ISSUE #01 &middot; A NEW HERO SWINGS IN</p>
           <h1 class="hero__hi">
             <span class="hero__big glitch" data-text="HI,">HI,</span>
             <span class="hero__row">
               <span class="hero__big">I'M</span>
-              <code class="hero__code"><span class="c-var">p1</span> = <span class="c-str">"rojid"</span>;</code>
+              <span class="hero__code">ROJID!</span>
             </span>
             <span class="sr-only">Rojid S. Mendoza</span>
           </h1>
-          <p class="hero__role">BSIT Student &amp; Aspiring IT Intern</p>
+          <p class="hero__role">Your friendly neighborhood IT student &amp; aspiring intern</p>
           <p class="hero__type">
-            <span class="prompt">C:\&gt;</span>
-            <span class="typed" data-words="database management|SQL querying|system analysis|customer support">database management</span><span class="cursor" aria-hidden="true">_</span>
+            <span class="prompt">POWERS:</span>
+            <span class="typed" data-words="database management|SQL querying|system analysis|customer support">database management</span><span class="cursor" aria-hidden="true">|</span>
           </p>
           <div class="hero__actions">
-            <a href="#levels" class="px-btn px-btn--green">&#9658; PRESS START</a>
-            <a href="#contact" class="px-btn px-btn--magenta">INSERT COIN</a>
+            <a href="#levels" class="px-btn px-btn--green">SEE MY WORK</a>
+            <a href="#contact" class="px-btn px-btn--magenta">SEND A SIGNAL</a>
           </div>
           <ul class="hero__links" aria-label="Contact shortcuts">
             <li><a href="mailto:rojidmendoza@gmail.com" class="icon-btn" aria-label="Email Rojid">
@@ -106,25 +111,32 @@
             <li><a href="#contact" class="icon-btn" aria-label="Location: Quezon City">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a5 5 0 0 1 5 5c0 4-5 9-5 9S3 10 3 6a5 5 0 0 1 5-5zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></a></li>
           </ul>
-          <p class="hero__base"><span class="prompt">&#9658;</span> Quezon City, PH</p>
+          <p class="hero__base">Protecting the data of Quezon City, PH</p>
         </div>
 
         <!-- Center: portrait -->
         <div class="hero__figure">
           <div class="halo" aria-hidden="true"></div>
-          <span class="orb orb--1" aria-hidden="true"></span>
-          <span class="orb orb--2" aria-hidden="true"></span>
-          <span class="orb orb--3" aria-hidden="true"></span>
+          <!-- a little spider dangling on its thread -->
+          <svg class="dangler" viewBox="0 0 40 120" aria-hidden="true">
+            <line x1="20" y1="0" x2="20" y2="86" />
+            <g class="dangler__body">
+              <path d="M14 92 4 84M14 96 2 96M14 100 4 108M15 103 8 116M26 92l10-8M26 96h12M26 100l10 8M25 103l7 13" />
+              <ellipse cx="20" cy="91" rx="5" ry="4.5" />
+              <ellipse cx="20" cy="101" rx="7" ry="8" />
+            </g>
+          </svg>
           <div class="portrait">
             <img class="portrait__hd" src="assets/profile-cutout.png" alt="Portrait of Rojid S. Mendoza" width="600" height="600" />
           </div>
-          <span class="portrait__badge">P1</span>
+          <span class="portrait__badge">NO. 1<br /><small>INTERN-TO-BE</small></span>
+          <span class="sfx sfx--1" aria-hidden="true">THWIP!</span>
         </div>
 
         <!-- Right: profile & vision -->
         <div class="hero__profile">
-          <p class="status-pill"><span class="dot blink"></span>Open for IT internship</p>
-          <p class="hero__label">PLAYER PROFILE</p>
+          <p class="status-pill"><span class="dot"></span>OPEN FOR IT INTERNSHIP</p>
+          <p class="hero__label">HERO PROFILE</p>
           <h2 class="hero__headline">Ready to Learn, <span>Build</span> &amp; Contribute</h2>
           <p class="hero__bio">
             BS Information Technology student at Bestlink College of the Philippines, looking for
@@ -132,27 +144,26 @@
             documents, and clear, friendly communication, and I'm eager to grow with a real team.
           </p>
           <div class="hero__more">
-            <a href="#quests" class="hero__cta">VIEW QUEST LOG &#9660;</a>
-            <a href="#trophies" class="hero__ghost">&#9673; TROPHIES</a>
+            <a href="#quests" class="hero__cta">READ THE MISSIONS &#9660;</a>
+            <a href="#trophies" class="hero__ghost">&#9733; HALL OF FAME</a>
           </div>
         </div>
       </div>
-      <div class="grid-floor" aria-hidden="true"></div>
+      <div class="grid-floor skyline" aria-hidden="true"></div>
     </section>
 
-    <!-- ===== ABOUT: Player profile ===== -->
+    <!-- ===== ABOUT ===== -->
     <section class="section" id="about">
       <div class="wrap">
         <header class="section__head">
-          <p class="section__kicker">STAGE 01 · About me</p>
-          <h2 class="section__title">PLAYER PROFILE</h2>
+          <p class="section__kicker">ISSUE #02 · About me</p>
+          <h2 class="section__title">ORIGIN STORY</h2>
         </header>
 
         <div class="about">
           <div class="term">
-            <div class="term__bar"><span>about_me.txt</span><span class="term__dots" aria-hidden="true">■ ■ ■</span></div>
+            <div class="term__bar"><span>THE STORY SO FAR&hellip;</span><span class="term__dots" aria-hidden="true">&#9733;</span></div>
             <div class="term__body">
-              <p><span class="prompt">&gt;</span> cat about_me.txt</p>
               <p>
                 I'm an IT student with a background in
                 <mark>Accounting and Business Management</mark>. That mix helps me understand both
@@ -167,30 +178,30 @@
                 Now I'm looking for an <mark>IT internship</mark> where I can learn from experienced
                 people, sharpen my skills, and help a team with real work.
               </p>
-              <p><span class="prompt">&gt;</span> <span class="cursor" aria-hidden="true">_</span></p>
+              <p class="term__sign">To be continued&hellip;</p>
             </div>
           </div>
 
           <div class="saves">
-            <h3 class="saves__title">SAVE FILES <small>Education</small></h3>
+            <h3 class="saves__title">TRAINING ARC <small>Education</small></h3>
             <ol class="saves__list">
               <li class="save save--active">
-                <span class="save__slot">SLOT 1</span>
+                <span class="save__slot">CHAPTER 3</span>
                 <span class="save__name">BS Information Technology</span>
                 <span class="save__meta">Bestlink College of the Philippines</span>
                 <span class="save__foot"><span>2023 – PRESENT</span><span class="pill pill--green">IN PROGRESS</span></span>
               </li>
               <li class="save">
-                <span class="save__slot">SLOT 2</span>
+                <span class="save__slot">CHAPTER 2</span>
                 <span class="save__name">Accounting and Business Management</span>
                 <span class="save__meta">Dr. Carlos S. Lanting College</span>
-                <span class="save__foot"><span>LAST ATTENDED 2023</span><span class="pill">SAVED</span></span>
+                <span class="save__foot"><span>LAST ATTENDED 2023</span><span class="pill">ARCHIVED</span></span>
               </li>
               <li class="save">
-                <span class="save__slot">SLOT 3</span>
+                <span class="save__slot">CHAPTER 1</span>
                 <span class="save__name">High School</span>
                 <span class="save__meta">Holy Child Academy</span>
-                <span class="save__foot"><span>2019</span><span class="pill pill--magenta">CLEARED</span></span>
+                <span class="save__foot"><span>2019</span><span class="pill pill--magenta">COMPLETED</span></span>
               </li>
             </ol>
           </div>
@@ -198,19 +209,19 @@
       </div>
     </section>
 
-    <!-- ===== EXPERIENCE: Quest log ===== -->
+    <!-- ===== EXPERIENCE ===== -->
     <section class="section" id="quests">
       <div class="wrap">
         <header class="section__head">
-          <p class="section__kicker">STAGE 02 · Work experience</p>
-          <h2 class="section__title">QUEST LOG</h2>
+          <p class="section__kicker">ISSUE #03 · Work experience</p>
+          <h2 class="section__title">MISSIONS</h2>
         </header>
 
         <div class="quests">
           <article class="quest">
             <div class="quest__top">
-              <span class="quest__no">QUEST 03</span>
-              <span class="pill pill--green blink-soft">ACTIVE</span>
+              <span class="quest__no">MISSION #03</span>
+              <span class="pill pill--green">ONGOING</span>
             </div>
             <h3 class="quest__role">Business Analyst</h3>
             <p class="quest__where">Education and Scholar Management System</p>
@@ -220,13 +231,13 @@
               <li>Identify key details, organize data and check for errors.</li>
               <li>Evaluate document content to support record management and decision-making.</li>
             </ul>
-            <p class="quest__reward"><span>REWARDS</span> Document Analysis · Data Organization · QA</p>
+            <p class="quest__reward"><span>POWERS GAINED</span> Document Analysis · Data Organization · QA</p>
           </article>
 
           <article class="quest">
             <div class="quest__top">
-              <span class="quest__no">QUEST 02</span>
-              <span class="pill pill--magenta">COMPLETE</span>
+              <span class="quest__no">MISSION #02</span>
+              <span class="pill pill--magenta">ACCOMPLISHED</span>
             </div>
             <h3 class="quest__role">Customer Advisor II</h3>
             <p class="quest__where">Smart Supply Chain and Procurement Management</p>
@@ -236,13 +247,13 @@
               <li>Maintained positive client relationships through clear communication and timely help.</li>
               <li>Solved problems effectively while handling multiple tasks at once.</li>
             </ul>
-            <p class="quest__reward"><span>REWARDS</span> Client Support · Communication · Problem-Solving</p>
+            <p class="quest__reward"><span>POWERS GAINED</span> Client Support · Communication · Problem-Solving</p>
           </article>
 
           <article class="quest">
             <div class="quest__top">
-              <span class="quest__no">QUEST 01</span>
-              <span class="pill pill--magenta">COMPLETE</span>
+              <span class="quest__no">MISSION #01</span>
+              <span class="pill pill--magenta">ACCOMPLISHED</span>
             </div>
             <h3 class="quest__role">Database Management</h3>
             <p class="quest__where">Point of Sale System</p>
@@ -252,26 +263,26 @@
               <li>Created, organized and maintained databases for efficient storage and retrieval.</li>
               <li>Applied database concepts, SQL queries and relational database structures.</li>
             </ul>
-            <p class="quest__reward"><span>REWARDS</span> MySQL · SQLyog · SQL · Relational DB</p>
+            <p class="quest__reward"><span>POWERS GAINED</span> MySQL · SQLyog · SQL · Relational DB</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== PROJECTS: Level select ===== -->
+    <!-- ===== PROJECTS ===== -->
     <section class="section" id="levels">
       <div class="wrap">
         <header class="section__head">
-          <p class="section__kicker">STAGE 03 · Projects</p>
-          <h2 class="section__title">LEVEL SELECT</h2>
+          <p class="section__kicker">ISSUE #04 · Projects</p>
+          <h2 class="section__title">CASE FILES</h2>
         </header>
 
         <div class="levels">
           <button type="button" class="level" data-group="projects" data-index="0">
             <span class="level__screen">
-              <span class="level__world">WORLD 1-1</span>
-              <svg class="level__icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M2 3h4v1h4V3h4v10h-4v-1H6v1H2zM3 4v8h2V4zm4 1v6h2V5zm4-1v8h2V4z"/></svg>
-              <span class="level__play">&#9658; PLAY</span>
+              <span class="level__world">CASE #01</span>
+              <svg class="level__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h4v1h4V3h4v10h-4v-1H6v1H2zM3 4v8h2V4zm4 1v6h2V5zm4-1v8h2V4z"/></svg>
+              <span class="level__play">OPEN FILE &#9658;</span>
             </span>
             <span class="level__info">
               <span class="level__name">Campus Navigator</span>
@@ -282,9 +293,9 @@
 
           <button type="button" class="level" data-group="projects" data-index="1">
             <span class="level__screen">
-              <span class="level__world">WORLD 1-2</span>
-              <svg class="level__icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M7 1h2v1h2v1h2v1h2v2h-1v4h-2V6h-1v4H5V6H4v4H2V6H1V4h2V3h2V2h2zm-3 10h8v1h1v2H3v-2h1z"/></svg>
-              <span class="level__play">&#9658; PLAY</span>
+              <span class="level__world">CASE #02</span>
+              <svg class="level__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v1h2v1h2v1h2v2h-1v4h-2V6h-1v4H5V6H4v4H2V6H1V4h2V3h2V2h2zm-3 10h8v1h1v2H3v-2h1z"/></svg>
+              <span class="level__play">OPEN FILE &#9658;</span>
             </span>
             <span class="level__info">
               <span class="level__name">Scholarship System</span>
@@ -293,33 +304,33 @@
             </span>
           </button>
 
-          <div class="level level--locked" aria-label="Next level, coming soon">
+          <div class="level level--locked" aria-label="Next case, coming soon">
             <span class="level__screen">
-              <span class="level__world">WORLD 1-3</span>
-              <svg class="level__icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 2h6v1h1v4h1v8H3V7h1V3h1zm1 2v3h4V4zm1 5v3h2V9z"/></svg>
-              <span class="level__play">LOCKED</span>
+              <span class="level__world">CASE #03</span>
+              <svg class="level__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2h6v1h1v4h1v8H3V7h1V3h1zm1 2v3h4V4zm1 5v3h2V9z"/></svg>
+              <span class="level__play">CLASSIFIED</span>
             </span>
             <span class="level__info">
-              <span class="level__name">Next project loading…</span>
-              <span class="level__desc">A new level is in development. Check back soon.</span>
-              <span class="level__meta"><span>??? ????</span></span>
+              <span class="level__name">Next case incoming&hellip;</span>
+              <span class="level__desc">A new project is in the works. Stay tuned for the next issue.</span>
+              <span class="level__meta"><span>COMING SOON</span></span>
             </span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SKILLS: Inventory ===== -->
+    <!-- ===== SKILLS ===== -->
     <section class="section" id="inventory">
       <div class="wrap">
         <header class="section__head">
-          <p class="section__kicker">STAGE 04 · Skills</p>
-          <h2 class="section__title">INVENTORY</h2>
+          <p class="section__kicker">ISSUE #05 · Skills</p>
+          <h2 class="section__title">UTILITY BELT</h2>
         </header>
 
         <div class="legend">
-          <span><i class="sw sw--green"></i>TECH ITEM</span>
-          <span><i class="sw sw--magenta"></i>SKILL ITEM</span>
+          <span><i class="sw sw--green"></i>TECH GADGETS</span>
+          <span><i class="sw sw--magenta"></i>PEOPLE POWERS</span>
         </div>
 
         <ul class="items">
@@ -340,24 +351,24 @@
       </div>
     </section>
 
-    <!-- ===== CERTIFICATES: Trophy room ===== -->
+    <!-- ===== CERTIFICATES ===== -->
     <section class="section" id="trophies">
       <div class="wrap">
         <header class="section__head">
-          <p class="section__kicker">STAGE 05 · Certificates</p>
-          <h2 class="section__title">TROPHY ROOM</h2>
+          <p class="section__kicker">ISSUE #06 · Certificates</p>
+          <h2 class="section__title">HALL OF FAME</h2>
         </header>
 
         <div class="trophies">
           <button type="button" class="trophy" data-group="certs" data-index="0">
-            <span class="trophy__banner">&#9733; ACHIEVEMENT UNLOCKED</span>
+            <span class="trophy__banner">&#9733; BADGE EARNED</span>
             <span class="trophy__img"><img src="assets/cert-dtima.jpg" alt="Certificate of Completion awarded to Rojid S. Mendoza" loading="lazy" /></span>
             <span class="trophy__name">Digital Transformation in Information Management Associate Course</span>
             <span class="trophy__meta">Singapore Institute of Multidisciplinary Professions · Oct 2, 2026</span>
           </button>
 
           <button type="button" class="trophy" data-group="certs" data-index="1">
-            <span class="trophy__banner">&#9733; ACHIEVEMENT UNLOCKED</span>
+            <span class="trophy__banner">&#9733; BADGE EARNED</span>
             <span class="trophy__img trophy__img--cert">
               <span class="mini-cert">
                 <span class="mini-cert__title">CERTIFICATE</span>
@@ -373,93 +384,37 @@
       </div>
     </section>
 
-    <!-- ===== CONTACT: Continue? ===== -->
+    <!-- ===== CONTACT ===== -->
     <section class="section section--contact" id="contact">
-      <div class="wrap contact">
-        <!-- Left: intro, status, other channels -->
-        <div class="contact__info">
-          <p class="section__kicker">CONTINUE? · Contact</p>
-          <h2 class="section__title">LET'S TEAM UP</h2>
-          <p class="contact__lead">
-            I'm currently looking for an IT internship. Whether you have a slot to offer, a project
-            in mind, or want to request my CV, send me a message and I'll get back to you as soon as I can.
+      <div class="wrap cta">
+        <div class="cta__main">
+          <p class="section__kicker">ISSUE #07 · Contact</p>
+          <h2 class="section__title">LET'S TEAM UP!</h2>
+          <p class="cta__lead">
+            I'm currently looking for an IT internship where I can learn from a real team,
+            contribute to real work, and keep growing my skills.
           </p>
-
-          <div class="status-card">
-            <p class="status-card__title"><span class="dot blink"></span>OPEN TO INTERNSHIPS</p>
-            <p class="status-card__text">
-              My CV is shared on request. Choose <mark>Request my CV</mark> in the form and include
-              your organization so I can send it to the right person.
-            </p>
-          </div>
-
-          <p class="channels__title">OTHER CHANNELS</p>
-          <ul class="channels">
-            <li><span>Email</span><a href="mailto:rojidmendoza@gmail.com">rojidmendoza@gmail.com &#8599;</a></li>
-            <li><span>Phone</span><a href="tel:+639671974227">+63 967 197 4227 &#8599;</a></li>
-            <li><span>Base</span><span class="channels__value">Quezon City, PH</span></li>
-          </ul>
+          <a href="contact.html" class="px-btn px-btn--green">SEND A MESSAGE &#10148;</a>
         </div>
-
-        <!-- Right: message form -->
-        <div class="term contact__card">
-          <div class="term__bar"><span>send_message.exe</span><span class="term__dots" aria-hidden="true">■ ■ ■</span></div>
-          <form class="msg-form" id="contact-form" novalidate>
-            <div class="msg-form__row">
-              <label class="field">
-                <span class="field__label">Full name</span>
-                <input type="text" name="name" autocomplete="name" placeholder="Your name" required maxlength="120" />
-              </label>
-              <label class="field">
-                <span class="field__label">Email address</span>
-                <input type="email" name="email" autocomplete="email" placeholder="you@company.com" required maxlength="160" />
-              </label>
-            </div>
-            <label class="field">
-              <span class="field__label">Organization <em>(optional)</em></span>
-              <input type="text" name="organization" autocomplete="organization" placeholder="Company or school" maxlength="160" />
-            </label>
-            <label class="field">
-              <span class="field__label">What is this about?</span>
-              <select name="topic" required>
-                <option>Internship opportunity</option>
-                <option>Request my CV</option>
-                <option>Project or collaboration</option>
-                <option>Just saying hi</option>
-              </select>
-            </label>
-            <label class="field">
-              <span class="field__label">Message</span>
-              <textarea name="message" rows="6" placeholder="Tell me a bit about the role, project, or what you need." required maxlength="4000"></textarea>
-            </label>
-            <!-- spam trap: real visitors never see or fill this -->
-            <input type="text" name="_honey" class="msg-form__trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-            <div class="msg-form__foot">
-              <p class="msg-form__note">Your details are only used to reply to your message.</p>
-              <button type="submit" class="px-btn px-btn--green msg-form__send">SEND MESSAGE &#9658;</button>
-            </div>
-            <p class="msg-form__status" role="status" aria-live="polite"></p>
-          </form>
-        </div>
+        <p class="cta__bubble">Have an opportunity or question? Feel free to reach out!</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="wrap footer__inner">
-      <p class="footer__thanks">THANKS FOR PLAYING!</p>
+      <p class="footer__thanks">TO BE CONTINUED&hellip;</p>
       <p>© <span id="year">2026</span> Rojid S. Mendoza · All rights reserved</p>
-      <a href="#home" class="footer__top">&#9650; BACK TO TOP</a>
+      <a href="#home" class="footer__top">&#9650; SWING BACK UP</a>
     </div>
   </footer>
 
-  <!-- Viewer (CRT monitor modal) -->
+  <!-- Viewer (comic panel modal) -->
   <div class="viewer" role="dialog" aria-modal="true" aria-label="Preview" hidden>
     <div class="viewer__box">
       <div class="viewer__bar">
         <span class="viewer__title"></span>
-        <button type="button" class="viewer__close" aria-label="Close">[X]</button>
+        <button type="button" class="viewer__close" aria-label="Close">&#10005;</button>
       </div>
       <div class="viewer__stage"></div>
       <div class="viewer__foot">

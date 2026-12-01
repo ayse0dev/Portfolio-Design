@@ -21,15 +21,14 @@
 
     var log = screen.querySelector(".boot__log");
     var lines = [
-      "ROJID BIOS v1.0  (C) 2026",
+      "ISSUE #01 — A NEW HERO SWINGS IN",
       "",
-      "CHECKING MEMORY ............ 640K OK",
-      "LOADING SQL MODULES ........ OK",
-      "LOADING CUSTOMER_SERVICE.DLL  OK",
-      "LOADING PLAYER DATA ........ OK",
-      "QUEST: FIND INTERNSHIP ..... ACTIVE",
+      "WEB-SHOOTERS ............ LOADED",
+      "SQL POWERS .............. READY",
+      "CUSTOMER SERVICE ........ READY",
+      "MISSION: FIND AN IT INTERNSHIP",
       "",
-      "C:\\> RUN ROJID.EXE"
+      "SUITING UP..."
     ];
     var i = 0, done = false, timer;
 
@@ -143,13 +142,13 @@
   var groups = {
     projects: [
       {
-        big: "1-1",
+        big: "01",
         title: "Campus Navigator",
         sub: "Oct 2023 · Bestlink College of the Philippines",
         desc: "A guide that helps students and visitors find their way around campus."
       },
       {
-        big: "1-2",
+        big: "02",
         title: "Scholarship System",
         sub: "May 2025 · Bestlink College of the Philippines",
         desc: "A system for managing scholarship records and applications."
@@ -204,7 +203,7 @@
       stage.appendChild(wrap);
     } else {
       var card = el("div", "viewer__card");
-      card.appendChild(el("span", "big", "WORLD " + item.big));
+      card.appendChild(el("span", "big", "CASE #" + item.big));
       card.appendChild(el("h4", null, item.title));
       card.appendChild(el("p", null, item.desc));
       stage.appendChild(card);
@@ -275,7 +274,7 @@
     if (kPos === konami.length) {
       kPos = 0;
       root.classList.toggle("rainbow");
-      showToast("CHEAT ACTIVATED: +30 LIVES");
+      showToast("SECRET UNLOCKED: MULTIVERSE MODE!");
     }
   });
 

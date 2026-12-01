@@ -219,7 +219,7 @@
   }
 
   // Only start a fight over empty background, not on top of text or cards
-  var OPEN_AREAS = "html, body, main, section, .wrap, .hero__grid, .about, .quests, .levels, .items, .trophies, .grid-floor, .section__head, .saves, .continue";
+  var OPEN_AREAS = "html, body, main, section, .wrap, .hero__grid, .about, .quests, .levels, .items, .trophies, .grid-floor, .skyline, .section__head, .saves, .cta, .cta__main, .hero__web";
   function isClear(cx, ground) {
     var xs = [-30, -15, 0, 15, 30], ys = [-20, -10, 0];
     for (var i = 0; i < xs.length; i++) {
@@ -316,7 +316,7 @@
       v.alive = false;
       v.webT = 0;
       explode(v.x, p.ground - 6 * S, VILLAINS[p.type].colors);
-      addText(v.x, p.ground - 22 * S, "KO!", "#00ff41");
+      addText(v.x, p.ground - 22 * S, "KO!", "#e3262d");
     }
   }
 
@@ -325,7 +325,7 @@
     if (!p.vil.alive || h.path) return;
     h.flashT = 0.18;
     h.vx = -d * 150;
-    addText(h.x, p.ground - 19 * S, pick(OUCH_WORDS), "#ff00ff");
+    addText(h.x, p.ground - 19 * S, pick(OUCH_WORDS), "#5b86ff");
   }
 
   function shootWeb(p) {
@@ -569,15 +569,21 @@
       ctx.fillRect(Math.round(q.x), Math.round(q.y), S, S);
     });
 
-    var size = Math.max(8, S * 3 + 1);
-    ctx.font = size + "px 'Press Start 2P', monospace";
+    // Comic sound effects: chunky lettering with an ink outline and drop shadow
+    var size = Math.max(18, S * 7);
+    ctx.font = size + "px Bangers, Impact, sans-serif";
     ctx.textAlign = "center";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = Math.max(3, S);
     texts.forEach(function (t) {
+      var x = Math.round(t.x), y = Math.round(t.y);
       ctx.globalAlpha = Math.max(0, t.life / t.max);
-      ctx.fillStyle = "#0b0b16";
-      ctx.fillText(t.word, Math.round(t.x) + 2, Math.round(t.y) + 2);
+      ctx.fillStyle = "#05060d";
+      ctx.fillText(t.word, x + 3, y + 3);
+      ctx.strokeStyle = "#05060d";
+      ctx.strokeText(t.word, x, y);
       ctx.fillStyle = t.color;
-      ctx.fillText(t.word, Math.round(t.x), Math.round(t.y));
+      ctx.fillText(t.word, x, y);
     });
     ctx.globalAlpha = 1;
   }
