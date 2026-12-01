@@ -94,32 +94,23 @@
     var wrap = document.querySelector(".portrait");
     var canvas = wrap.querySelector(".portrait__pixel");
     var img = wrap.querySelector(".portrait__hd");
-    var RES = 56;
+    var RES = 72;
 
     function draw() {
       try {
+        // The photo is a transparent cut-out, so downscale it and blow it back up with hard pixels
         var small = document.createElement("canvas");
         small.width = RES; small.height = RES;
         var sctx = small.getContext("2d");
-        // crop to the top of the square photo, like object-position: top
-        var s = Math.min(img.naturalWidth, img.naturalHeight);
-        sctx.drawImage(img, (img.naturalWidth - s) / 2, 0, s, s, 0, 0, RES, RES);
+        sctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, 0, 0, RES, RES);
 
-        // Swap the white photo background for the arcade palette (needs same-origin pixels)
+        // Snap soft edges to fully on/off so the outline reads as pixel art (needs same-origin pixels)
         try {
           var data = sctx.getImageData(0, 0, RES, RES);
           var p = data.data;
-          for (var k = 0; k < p.length; k += 4) {
-            if (p[k] > 225 && p[k + 1] > 225 && p[k + 2] > 225) {
-              var row = Math.floor(k / 4 / RES);
-              var t = row / RES;
-              p[k] = 26 + Math.round(40 * t);
-              p[k + 1] = 26;
-              p[k + 2] = 46 + Math.round(40 * t);
-            }
-          }
+          for (var k = 3; k < p.length; k += 4) p[k] = p[k] > 110 ? 255 : 0;
           sctx.putImageData(data, 0, 0);
-        } catch (e) { /* file:// pages can't read pixels; keep the plain pixelated photo */ }
+        } catch (e) { /* file:// pages can't read pixels; keep the soft edges */ }
 
         var ctx = canvas.getContext("2d");
         ctx.imageSmoothingEnabled = false;
@@ -162,7 +153,7 @@
 
   /* ---------- Score (scroll depth) + active nav ---------- */
   var scoreEl = document.getElementById("score");
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".hud__nav a"));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".pause nav a"));
   var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); });
   var best = 0, ticking = false;
 

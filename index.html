@@ -41,16 +41,10 @@
   <!-- HUD / navigation -->
   <header class="hud">
     <div class="hud__inner">
-      <a href="#home" class="hud__logo" aria-label="ROJID.EXE, back to top">ROJID<span>.EXE</span></a>
-
-      <nav class="hud__nav" aria-label="Main">
-        <a href="#about">PLAYER</a>
-        <a href="#quests">QUESTS</a>
-        <a href="#levels">LEVELS</a>
-        <a href="#inventory">ITEMS</a>
-        <a href="#trophies">TROPHIES</a>
-        <a href="#contact">CONTACT</a>
-      </nav>
+      <div class="hud__left">
+        <a href="#home" class="hud__logo" aria-label="Rojid Mendoza, back to top"><span class="hud__mark" aria-hidden="true">R<b>M</b></span></a>
+        <a href="mailto:rojidmendoza@gmail.com" class="hud__mail">rojidmendoza@gmail.com</a>
+      </div>
 
       <div class="hud__right">
         <div class="hud__score" aria-hidden="true">
@@ -59,7 +53,7 @@
         </div>
         <button type="button" class="vs-toggle" aria-pressed="true" title="Toggle background battles">VS <span>ON</span></button>
         <button type="button" class="crt-toggle" aria-pressed="true" title="Toggle CRT scanlines">CRT <span>ON</span></button>
-        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="pause-menu">MENU</button>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="pause-menu" aria-label="Open menu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
       </div>
     </div>
   </header>
@@ -84,39 +78,65 @@
   <main id="main">
     <!-- ===== HERO: Player select ===== -->
     <section class="hero" id="home">
-      <div class="wrap hero__grid">
-        <div class="hero__text">
-          <p class="tag tag--green">&#9658; PLAYER 1 READY</p>
-          <h1 class="hero__name glitch" data-text="ROJID S. MENDOZA">ROJID S. MENDOZA</h1>
+      <div class="hero__grid">
+        <!-- Left: greeting -->
+        <div class="hero__intro">
+          <h1 class="hero__hi">
+            <span class="hero__big glitch" data-text="HI,">HI,</span>
+            <span class="hero__row">
+              <span class="hero__big">I'M</span>
+              <code class="hero__code"><span class="c-var">p1</span> = <span class="c-str">"rojid"</span>;</code>
+            </span>
+            <span class="sr-only">Rojid S. Mendoza</span>
+          </h1>
+          <p class="hero__role">Freelance Programmer &amp; Database Management</p>
           <p class="hero__type">
             <span class="prompt">C:\&gt;</span>
-            <span class="typed" data-words="freelance programmer|editor|customer service pro|database wrangler">freelance programmer</span><span class="cursor" aria-hidden="true">_</span>
-          </p>
-          <p class="hero__bio">
-            BS Information Technology student at Bestlink College of the Philippines.
-            I build and manage database-driven systems, review documents with a sharp eye,
-            and help people through clear, friendly communication.
+            <span class="typed" data-words="editor|customer service pro|document reviewer|database wrangler">editor</span><span class="cursor" aria-hidden="true">_</span>
           </p>
           <div class="hero__actions">
             <a href="#levels" class="px-btn px-btn--green">&#9658; PRESS START</a>
             <a href="#contact" class="px-btn px-btn--magenta">INSERT COIN</a>
           </div>
+          <ul class="hero__links" aria-label="Contact shortcuts">
+            <li><a href="mailto:rojidmendoza@gmail.com" class="icon-btn" aria-label="Email Rojid">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14v10H1zM2 4v1l6 4 6-4V4zM2 6.2V12h12V6.2L8 10.2z"/></svg></a></li>
+            <li><a href="tel:+639671974227" class="icon-btn" aria-label="Call Rojid">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h3l1 4-2 1c1 2 2 3 4 4l1-2 4 1v3c0 1-1 2-2 2C7 14 2 9 2 3c0-1 1-2 2-2z"/></svg></a></li>
+            <li><a href="#contact" class="icon-btn" aria-label="Location: Quezon City">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a5 5 0 0 1 5 5c0 4-5 9-5 9S3 10 3 6a5 5 0 0 1 5-5zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></a></li>
+          </ul>
+          <p class="hero__base"><span class="prompt">&#9658;</span> Quezon City, PH</p>
         </div>
 
-        <aside class="card-select" aria-label="Player card">
-          <div class="portrait" title="Hover to switch to HD">
-            <canvas class="portrait__pixel" width="320" height="320" aria-hidden="true"></canvas>
-            <img class="portrait__hd" src="assets/profile.png" alt="Portrait of Rojid S. Mendoza" width="600" height="600" />
-            <span class="portrait__badge">P1</span>
+        <!-- Center: portrait -->
+        <div class="hero__figure">
+          <div class="halo" aria-hidden="true"></div>
+          <span class="orb orb--1" aria-hidden="true"></span>
+          <span class="orb orb--2" aria-hidden="true"></span>
+          <span class="orb orb--3" aria-hidden="true"></span>
+          <div class="portrait" title="Hover for 8-bit mode">
+            <img class="portrait__hd" src="assets/profile-cutout.png" alt="Portrait of Rojid S. Mendoza" width="600" height="600" />
+            <canvas class="portrait__pixel" width="600" height="600" aria-hidden="true"></canvas>
           </div>
-          <dl class="stats">
-            <div><dt>NAME</dt><dd>Rojid S. Mendoza</dd></div>
-            <div><dt>CLASS</dt><dd>Programmer / Editor / Support</dd></div>
-            <div><dt>GUILD</dt><dd>Bestlink College · BSIT</dd></div>
-            <div><dt>BASE</dt><dd>Quezon City, PH</dd></div>
-            <div><dt>STATUS</dt><dd class="status"><span class="dot blink"></span>Open for freelance work</dd></div>
-          </dl>
-        </aside>
+          <span class="portrait__badge">P1</span>
+        </div>
+
+        <!-- Right: profile & vision -->
+        <div class="hero__profile">
+          <p class="status-pill"><span class="dot blink"></span>Open for freelance work</p>
+          <p class="hero__label">PLAYER PROFILE</p>
+          <h2 class="hero__headline">Building Reliable, <span>Data-Driven</span> Systems</h2>
+          <p class="hero__bio">
+            BS Information Technology student at Bestlink College of the Philippines.
+            I build and manage database-driven systems, review documents with a sharp eye,
+            and help people through clear, friendly communication.
+          </p>
+          <div class="hero__more">
+            <a href="#quests" class="hero__cta">VIEW QUEST LOG &#9660;</a>
+            <a href="#trophies" class="hero__ghost">&#9673; TROPHIES</a>
+          </div>
+        </div>
       </div>
       <div class="grid-floor" aria-hidden="true"></div>
     </section>
