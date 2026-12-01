@@ -27,6 +27,7 @@
       "LOADING SQL MODULES ........ OK",
       "LOADING CUSTOMER_SERVICE.DLL  OK",
       "LOADING PLAYER DATA ........ OK",
+      "QUEST: FIND INTERNSHIP ..... ACTIVE",
       "",
       "C:\\> RUN ROJID.EXE"
     ];
@@ -137,23 +138,6 @@
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
   onScroll();
-
-  /* ---------- CONTINUE? countdown (runs while visible) ---------- */
-  var countEl = document.getElementById("countdown");
-  if (countEl && !reduceMotion && "IntersectionObserver" in window) {
-    var n = 9, interval = null;
-    new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting && !interval) {
-        interval = setInterval(function () {
-          n = n === 0 ? 9 : n - 1;
-          countEl.textContent = n;
-        }, 1000);
-      } else if (!entries[0].isIntersecting && interval) {
-        clearInterval(interval);
-        interval = null;
-      }
-    }, { threshold: 0.4 }).observe(countEl);
-  }
 
   /* ---------- Viewer (projects + certificates) ---------- */
   var groups = {

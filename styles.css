@@ -95,7 +95,7 @@ main, .footer { position: relative; z-index: 1; }
 .boot.is-leaving { opacity: 0; }
 .boot__screen { width: min(640px, 90vw); }
 .boot__log {
-  margin: 0 0 24px; min-height: 8.5em; white-space: pre-wrap;
+  margin: 0 0 24px; min-height: 9.5em; white-space: pre-wrap;
   font-family: var(--term); font-size: 24px; color: var(--green);
   text-shadow: 0 0 8px rgba(0, 255, 65, .6);
 }
@@ -517,13 +517,66 @@ main, .footer { position: relative; z-index: 1; }
 
 /* ---------- Contact: Continue? ---------- */
 .section--contact { background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0, 255, 65, .08), transparent 70%); }
-.continue { max-width: 720px; margin: 0 auto; text-align: center; }
-.continue__title { font-family: var(--pixel); font-size: clamp(24px, 5vw, 44px); color: var(--magenta); text-shadow: 0 0 14px var(--magenta); }
-.continue__count { font-family: var(--pixel); font-size: clamp(48px, 10vw, 96px); color: var(--green); text-shadow: 0 0 18px var(--green); margin: 16px 0; line-height: 1; }
-.continue__sub { color: var(--muted); margin-bottom: 36px; }
-.term--contact { text-align: left; margin-bottom: 36px; }
-.term--contact .term__body { gap: 8px; font-size: 24px; }
-.continue__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
+.contact__info .section__title { margin-bottom: 20px; }
+.contact__lead { color: var(--muted); margin-bottom: 30px; max-width: 30em; }
+
+.status-card {
+  padding: 20px 22px; margin-bottom: 34px;
+  background: var(--panel); border: 2px solid rgba(0, 255, 65, .45);
+  box-shadow: 0 0 18px rgba(0, 255, 65, .12);
+}
+.status-card__title {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+  font-family: var(--pixel); font-size: 11px; color: var(--green); text-shadow: 0 0 6px rgba(0, 255, 65, .6);
+}
+.status-card__text { color: var(--muted); }
+.status-card__text mark { background: var(--magenta-a); color: var(--magenta); padding: 0 4px; white-space: nowrap; }
+
+.channels__title { font-family: var(--pixel); font-size: 10px; color: var(--magenta); margin-bottom: 8px; letter-spacing: .08em; }
+.channels li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: 12px 0; border-bottom: 2px dashed var(--line);
+}
+.channels li:first-child { border-top: 2px dashed var(--line); }
+.channels li > span:first-child { color: var(--muted); }
+.channels a, .channels__value { color: var(--text); text-decoration: none; text-align: right; overflow-wrap: anywhere; }
+.channels a:hover { color: var(--green); }
+
+/* form */
+.contact__card { --c: var(--magenta); box-shadow: 0 -4px 0 0 var(--c), 0 4px 0 0 var(--c), -4px 0 0 0 var(--c), 4px 0 0 0 var(--c), 0 0 26px rgba(255, 0, 255, .22); }
+.contact__card .term__bar { background: var(--magenta); }
+.msg-form { padding: 26px 24px 22px; display: grid; gap: 20px; }
+.msg-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.field { display: grid; gap: 8px; }
+.field__label { font-family: var(--pixel); font-size: 10px; line-height: 1.4; color: var(--text); }
+.field__label em { font-style: normal; color: var(--muted); }
+.field input, .field select, .field textarea {
+  width: 100%; font: inherit; font-size: 22px; color: var(--text);
+  background: var(--bg); border: 2px solid var(--line); border-radius: 0;
+  padding: 10px 14px; transition: border-color .15s, box-shadow .15s;
+}
+.field textarea { resize: vertical; min-height: 150px; line-height: 1.3; }
+.field select {
+  appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--green) 50%), linear-gradient(-45deg, transparent 50%, var(--green) 50%);
+  background-size: 8px 8px; background-repeat: no-repeat;
+  background-position: calc(100% - 24px) 50%, calc(100% - 16px) 50%;
+}
+.field select option { background: var(--bg-deep); color: var(--text); }
+.field ::placeholder { color: #6f6f92; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--green); box-shadow: 0 0 0 2px rgba(0, 255, 65, .25), 0 0 14px rgba(0, 255, 65, .25);
+}
+.field.is-invalid input, .field.is-invalid textarea { border-color: var(--magenta); }
+.msg-form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.msg-form__foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 4px; }
+.msg-form__note { color: var(--muted); font-size: 19px; }
+.msg-form__send[disabled] { opacity: .6; cursor: wait; }
+.msg-form__status { min-height: 1.3em; font-size: 21px; }
+.msg-form__status.is-ok { color: var(--green); text-shadow: 0 0 6px rgba(0, 255, 65, .5); }
+.msg-form__status.is-err { color: var(--magenta); }
+.msg-form__status a { color: inherit; }
 
 /* ---------- Footer ---------- */
 .footer { border-top: var(--px) solid var(--magenta); box-shadow: 0 0 16px rgba(255, 0, 255, .25); background: var(--bg-deep); padding: 28px 0; }
@@ -604,6 +657,7 @@ main, .footer { position: relative; z-index: 1; }
   .hero__grid { grid-template-columns: 1fr; gap: 12px; }
   .hero__figure { min-height: 0; order: -1; max-width: 420px; width: 100%; justify-self: center; }
   .hero__profile { margin-top: 28px; }
+  .contact { grid-template-columns: 1fr; gap: 40px; }
   .about { grid-template-columns: 1fr; }
   .trophies { grid-template-columns: 1fr; }
 }
@@ -624,10 +678,11 @@ main, .footer { position: relative; z-index: 1; }
   .items { grid-template-columns: repeat(2, 1fr); }
   .item__code { font-size: 22px; }
   .px-btn { font-size: 10px; padding: 14px 16px; }
-  .hero__actions, .continue__actions { gap: 16px; }
+  .hero__actions { gap: 16px; }
+  .msg-form { padding: 20px 16px; }
+  .msg-form__row { grid-template-columns: 1fr; }
+  .msg-form__send { width: calc(100% - 8px); }
   .term__body { padding: 16px; }
-  .term--contact .term__body { font-size: 20px; }
-  .term--contact a { overflow-wrap: anywhere; }
   .footer__inner { flex-direction: column; text-align: center; }
   .viewer { padding: 12px; }
   .viewer__foot { flex-direction: column; align-items: stretch; }

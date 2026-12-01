@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ROJID.EXE | Rojid S. Mendoza</title>
-  <meta name="description" content="Portfolio of Rojid S. Mendoza, freelance programmer, editor and customer service professional from Quezon City, Philippines." />
+  <meta name="description" content="Portfolio of Rojid S. Mendoza, BS Information Technology student from Quezon City, Philippines, open for an IT internship." />
   <meta name="theme-color" content="#1A1A2E" />
   <link rel="icon" href="assets/profile.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -89,10 +89,10 @@
             </span>
             <span class="sr-only">Rojid S. Mendoza</span>
           </h1>
-          <p class="hero__role">Freelance Programmer &amp; Database Management</p>
+          <p class="hero__role">BSIT Student &amp; Aspiring IT Intern</p>
           <p class="hero__type">
             <span class="prompt">C:\&gt;</span>
-            <span class="typed" data-words="editor|customer service pro|document reviewer|database wrangler">editor</span><span class="cursor" aria-hidden="true">_</span>
+            <span class="typed" data-words="database management|SQL querying|system analysis|customer support">database management</span><span class="cursor" aria-hidden="true">_</span>
           </p>
           <div class="hero__actions">
             <a href="#levels" class="px-btn px-btn--green">&#9658; PRESS START</a>
@@ -123,13 +123,13 @@
 
         <!-- Right: profile & vision -->
         <div class="hero__profile">
-          <p class="status-pill"><span class="dot blink"></span>Open for freelance work</p>
+          <p class="status-pill"><span class="dot blink"></span>Open for IT internship</p>
           <p class="hero__label">PLAYER PROFILE</p>
-          <h2 class="hero__headline">Building Reliable, <span>Data-Driven</span> Systems</h2>
+          <h2 class="hero__headline">Ready to Learn, <span>Build</span> &amp; Contribute</h2>
           <p class="hero__bio">
-            BS Information Technology student at Bestlink College of the Philippines.
-            I build and manage database-driven systems, review documents with a sharp eye,
-            and help people through clear, friendly communication.
+            BS Information Technology student at Bestlink College of the Philippines, looking for
+            an IT internship. I bring hands-on experience with databases and SQL, a sharp eye for
+            documents, and clear, friendly communication, and I'm eager to grow with a real team.
           </p>
           <div class="hero__more">
             <a href="#quests" class="hero__cta">VIEW QUEST LOG &#9660;</a>
@@ -154,7 +154,7 @@
             <div class="term__body">
               <p><span class="prompt">&gt;</span> cat about_me.txt</p>
               <p>
-                I'm an IT student and freelancer with a background in
+                I'm an IT student with a background in
                 <mark>Accounting and Business Management</mark>. That mix helps me understand both
                 the technical side of a system and the business needs behind it.
               </p>
@@ -162,6 +162,10 @@
                 I enjoy managing records, writing SQL queries, and keeping data accurate and consistent.
                 I've supported corporate clients as a customer advisor and reviewed documents as a
                 business analyst, so I care a lot about clarity, accuracy, and good communication.
+              </p>
+              <p>
+                Now I'm looking for an <mark>IT internship</mark> where I can learn from experienced
+                people, sharpen my skills, and help a team with real work.
               </p>
               <p><span class="prompt">&gt;</span> <span class="cursor" aria-hidden="true">_</span></p>
             </div>
@@ -371,25 +375,72 @@
 
     <!-- ===== CONTACT: Continue? ===== -->
     <section class="section section--contact" id="contact">
-      <div class="wrap">
-        <div class="continue">
-          <p class="continue__title">CONTINUE?</p>
-          <p class="continue__count" aria-hidden="true"><span id="countdown">9</span></p>
-          <p class="continue__sub">Need a database, a system, an editor, or friendly support? Let's team up.</p>
+      <div class="wrap contact">
+        <!-- Left: intro, status, other channels -->
+        <div class="contact__info">
+          <p class="section__kicker">CONTINUE? · Contact</p>
+          <h2 class="section__title">LET'S TEAM UP</h2>
+          <p class="contact__lead">
+            I'm currently looking for an IT internship. Whether you have a slot to offer, a project
+            in mind, or want to request my CV, send me a message and I'll get back to you as soon as I can.
+          </p>
 
-          <div class="term term--contact">
-            <div class="term__bar"><span>contact.sh</span><span class="term__dots" aria-hidden="true">■ ■ ■</span></div>
-            <div class="term__body">
-              <p><span class="prompt">&gt;</span> email&nbsp; <a href="mailto:rojidmendoza@gmail.com">rojidmendoza@gmail.com</a></p>
-              <p><span class="prompt">&gt;</span> phone&nbsp; <a href="tel:+639671974227">+63 967 197 4227</a></p>
-              <p><span class="prompt">&gt;</span> base&nbsp;&nbsp; Quezon City, Metro Manila</p>
+          <div class="status-card">
+            <p class="status-card__title"><span class="dot blink"></span>OPEN TO INTERNSHIPS</p>
+            <p class="status-card__text">
+              My CV is shared on request. Choose <mark>Request my CV</mark> in the form and include
+              your organization so I can send it to the right person.
+            </p>
+          </div>
+
+          <p class="channels__title">OTHER CHANNELS</p>
+          <ul class="channels">
+            <li><span>Email</span><a href="mailto:rojidmendoza@gmail.com">rojidmendoza@gmail.com &#8599;</a></li>
+            <li><span>Phone</span><a href="tel:+639671974227">+63 967 197 4227 &#8599;</a></li>
+            <li><span>Base</span><span class="channels__value">Quezon City, PH</span></li>
+          </ul>
+        </div>
+
+        <!-- Right: message form -->
+        <div class="term contact__card">
+          <div class="term__bar"><span>send_message.exe</span><span class="term__dots" aria-hidden="true">■ ■ ■</span></div>
+          <form class="msg-form" id="contact-form" novalidate>
+            <div class="msg-form__row">
+              <label class="field">
+                <span class="field__label">Full name</span>
+                <input type="text" name="name" autocomplete="name" placeholder="Your name" required maxlength="120" />
+              </label>
+              <label class="field">
+                <span class="field__label">Email address</span>
+                <input type="email" name="email" autocomplete="email" placeholder="you@company.com" required maxlength="160" />
+              </label>
             </div>
-          </div>
+            <label class="field">
+              <span class="field__label">Organization <em>(optional)</em></span>
+              <input type="text" name="organization" autocomplete="organization" placeholder="Company or school" maxlength="160" />
+            </label>
+            <label class="field">
+              <span class="field__label">What is this about?</span>
+              <select name="topic" required>
+                <option>Internship opportunity</option>
+                <option>Request my CV</option>
+                <option>Project or collaboration</option>
+                <option>Just saying hi</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Message</span>
+              <textarea name="message" rows="6" placeholder="Tell me a bit about the role, project, or what you need." required maxlength="4000"></textarea>
+            </label>
+            <!-- spam trap: real visitors never see or fill this -->
+            <input type="text" name="_honey" class="msg-form__trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-          <div class="continue__actions">
-            <a href="mailto:rojidmendoza@gmail.com" class="px-btn px-btn--green">&#9658; SEND MESSAGE</a>
-            <a href="tel:+639671974227" class="px-btn px-btn--magenta">CALL ME</a>
-          </div>
+            <div class="msg-form__foot">
+              <p class="msg-form__note">Your details are only used to reply to your message.</p>
+              <button type="submit" class="px-btn px-btn--green msg-form__send">SEND MESSAGE &#9658;</button>
+            </div>
+            <p class="msg-form__status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
@@ -425,5 +476,6 @@
 
   <script src="script.js"></script>
   <script src="fx.js"></script>
+  <script src="contact.js"></script>
 </body>
 </html>
