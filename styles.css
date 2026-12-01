@@ -723,6 +723,59 @@ main, .footer { position: relative; z-index: 1; }
 .rainbow .hero__hi, .rainbow .halo { animation: hue 2s linear infinite; }
 @keyframes hue { to { filter: hue-rotate(360deg); } }
 
+/* ---------- Comic motion on scroll (set up by script.js) ----------
+   Uses the separate translate / scale / rotate properties so it stacks on top of
+   each element's own transform (tilted captions, rotated badges, hover lifts). */
+.js-reveal [data-anim] {
+  --ease-pop: cubic-bezier(.2, 1.55, .45, 1);
+  transition:
+    opacity .35s ease-out,
+    translate .6s var(--ease-pop),
+    scale .55s var(--ease-pop),
+    rotate .6s var(--ease-pop),
+    transform .15s, box-shadow .15s, filter .15s;
+  transition-delay: var(--d, 0ms), var(--d, 0ms), var(--d, 0ms), var(--d, 0ms), 0s, 0s, 0s;
+}
+.js-reveal [data-anim]:not(.is-in) { opacity: 0; transition-delay: 0s; transition-duration: .2s; }
+/* slam in from below when scrolling down, from above when scrolling up */
+.js-reveal [data-anim="panel"]:not(.is-in) { translate: 0 calc(var(--dir, 1) * 80px); rotate: calc(var(--dir, 1) * -4deg); scale: .9; }
+.js-reveal [data-anim="pow"]:not(.is-in) { scale: 1.9; rotate: -10deg; }
+.js-reveal [data-anim="pop"]:not(.is-in) { scale: .15; rotate: -20deg; }
+.js-reveal [data-anim="slide"]:not(.is-in) { translate: -70px 0; }
+.js-reveal [data-anim="slide-r"]:not(.is-in) { translate: 70px 0; }
+.js-reveal [data-anim="bubble"]:not(.is-in) { scale: 0; }
+.js-reveal [data-anim="bubble"] { transform-origin: 18% 100%; }
+
+/* sound-effect burst next to section titles */
+.section__title { position: relative; width: fit-content; max-width: 100%; }
+.pow-burst {
+  position: absolute; left: 100%; top: -18px; margin-left: 18px; z-index: 3; pointer-events: none;
+  display: grid; place-items: center; width: 132px; height: 92px;
+  font-family: var(--display); font-size: 34px; letter-spacing: .03em; line-height: 1; color: var(--ink);
+  -webkit-text-stroke: 0; text-shadow: none;
+  background: var(--yellow);
+  clip-path: polygon(50% 0, 60% 22%, 82% 6%, 78% 32%, 100% 30%, 86% 50%, 100% 72%, 76% 70%, 80% 96%, 58% 78%, 46% 100%, 38% 76%, 14% 92%, 20% 66%, 0 64%, 16% 46%, 2% 24%, 26% 28%, 24% 4%, 42% 22%);
+  filter: drop-shadow(4px 4px 0 var(--red));
+  animation: burstPop 1.4s cubic-bezier(.2, 1.6, .4, 1) forwards;
+}
+@keyframes burstPop {
+  0% { scale: 0; rotate: -35deg; opacity: 1; }
+  18% { scale: 1.25; rotate: 10deg; }
+  30% { scale: 1; rotate: 6deg; }
+  78% { opacity: 1; }
+  100% { scale: 1.15; rotate: 6deg; opacity: 0; }
+}
+
+/* comic speed lines that flash when scrolling fast */
+.speedlines {
+  position: fixed; inset: -10%; z-index: 99; pointer-events: none; opacity: 0;
+  background: repeating-conic-gradient(from 0deg at 50% 50%,
+    transparent 0 4deg, rgba(255, 255, 255, .55) 4deg 4.5deg, transparent 4.5deg 9deg,
+    rgba(227, 38, 45, .45) 9deg 9.4deg, transparent 9.4deg 14deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 36%, #000 80%);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 36%, #000 80%);
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -768,6 +821,7 @@ main, .footer { position: relative; z-index: 1; }
   .portrait__badge { width: 92px; height: 92px; font-size: 24px; }
   .section { padding: 72px 0; }
   .section__title { font-size: 50px; }
+  .pow-burst { left: auto; right: -8px; top: -70px; margin-left: 0; width: 110px; height: 78px; font-size: 28px; }
   .quests, .levels { grid-template-columns: 1fr; }
   .items { grid-template-columns: repeat(2, 1fr); }
   .item__code { font-size: 38px; }

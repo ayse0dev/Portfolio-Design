@@ -37,7 +37,10 @@
       done = true;
       clearTimeout(timer);
       screen.classList.add("is-leaving");
-      setTimeout(function () { screen.hidden = true; }, 380);
+      setTimeout(function () {
+        screen.hidden = true;
+        window.dispatchEvent(new Event("boot:done"));
+      }, 380);
       window.removeEventListener("keydown", finish);
     }
 
@@ -277,6 +280,110 @@
       showToast("SECRET UNLOCKED: MULTIVERSE MODE!");
     }
   });
+
+  /* ---------- Comic motion while scrolling ----------
+     Panels slam in from the direction you scroll, titles land with a sound-effect burst,
+     and speed lines flash when scrolling fast. Everything replays when scrolling back. */
+  (function comicMotion() {
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+    // [selector, animation, stagger between items (ms), base delay (ms)]
+    var plan = [
+      [".hero__intro .caption", "slide", 0, 0],
+      [".hero__big", "pow", 170, 80],
+      [".hero__code", "bubble", 0, 420],
+      [".hero__role, .hero__type, .hero__actions, .hero__links, .hero__base", "panel", 90, 480],
+      [".halo", "pop", 0, 120],
+      [".portrait", "panel", 0, 260],
+      [".portrait__badge", "pop", 0, 760],
+      [".hero__profile > *", "slide-r", 90, 320],
+      [".section__kicker, .saves__title, .legend", "slide", 0, 0],
+      [".section__title", "pow", 0, 120],
+      [".term", "panel", 0, 150],
+      [".save", "panel", 110, 150],
+      [".quest", "panel", 140, 100],
+      [".level", "panel", 140, 100],
+      [".item", "pop", 45, 100],
+      [".trophy", "panel", 160, 100],
+      [".cta__lead, .cta__main > .px-btn", "panel", 120, 220],
+      [".cta__bubble", "bubble", 0, 420]
+    ];
+    var targets = [];
+    plan.forEach(function (p) {
+      document.querySelectorAll(p[0]).forEach(function (node, i) {
+        if (node.hasAttribute("data-anim")) return;
+        node.setAttribute("data-anim", p[1]);
+        node.style.setProperty("--d", (p[3] + i * p[2]) + "ms");
+        targets.push(node);
+      });
+    });
+    root.classList.add("js-reveal");
+
+    // Remember which way the page is scrolling so panels enter from that side
+    var lastY = window.scrollY;
+    root.style.setProperty("--dir", "1");
+
+    // Sound-effect burst next to a section title when it lands
+    var WORDS = ["POW!", "BAM!", "WHAM!", "ZAP!", "KAPOW!", "THWIP!", "BOOM!", "ZOOM!"];
+    function burst(title) {
+      if (!title.closest(".section")) return;
+      var now = Date.now();
+      if (now - (title._burstAt || 0) < 2500) return;
+      title._burstAt = now;
+      var s = document.createElement("span");
+      s.className = "pow-burst";
+      s.setAttribute("aria-hidden", "true");
+      s.textContent = WORDS[Math.floor(Math.random() * WORDS.length)];
+      title.appendChild(s);
+      setTimeout(function () { s.remove(); }, 1500);
+    }
+
+    function start() {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var t = e.target;
+          if (e.isIntersecting && e.intersectionRatio >= 0.12) {
+            if (!t.classList.contains("is-in")) {
+              t.classList.add("is-in");
+              if (t.classList.contains("section__title")) burst(t);
+            }
+          } else if (!e.isIntersecting) {
+            t.classList.remove("is-in");   // reset so it replays next time
+          }
+        });
+      }, { threshold: [0, 0.12] });
+      targets.forEach(function (t) { io.observe(t); });
+    }
+
+    var bootEl = document.querySelector(".boot");
+    if (bootEl && !bootEl.hidden) window.addEventListener("boot:done", start, { once: true });
+    else start();
+
+    // Speed lines when scrolling fast
+    var lines = document.createElement("div");
+    lines.className = "speedlines";
+    lines.setAttribute("aria-hidden", "true");
+    document.body.appendChild(lines);
+    var level = 0, target = 0, lastT = performance.now(), looping = false;
+
+    function loop() {
+      level += (target - level) * 0.18;
+      target *= 0.9;
+      lines.style.opacity = level.toFixed(3);
+      if (level > 0.01 || target > 0.01) requestAnimationFrame(loop);
+      else { lines.style.opacity = "0"; looping = false; }
+    }
+
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY, t = performance.now();
+      var dy = y - lastY, dt = Math.max(16, t - lastT);
+      if (dy !== 0) root.style.setProperty("--dir", dy > 0 ? "1" : "-1");
+      var speed = Math.abs(dy) / dt;                       // px per ms
+      target = Math.max(target, Math.min(0.55, (speed - 1.4) * 0.22));
+      lastY = y; lastT = t;
+      if (target > 0.01 && !looping) { looping = true; requestAnimationFrame(loop); }
+    }, { passive: true });
+  })();
 
   /* ---------- Footer year ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
