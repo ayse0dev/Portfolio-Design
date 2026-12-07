@@ -1,20 +1,14 @@
-/* =========================================================
-   Contact form + visit notifications
-   Both are delivered to Rojid's inbox through FormSubmit (formsubmit.co),
-   so the site needs no server of its own.
 
-   First use: FormSubmit emails an "Activate form" link to the inbox below.
-   Nothing is delivered until that link is clicked once.
-   After activating, FormSubmit also gives a random alias (e.g. "a1b2c3...")
-   that can replace the email address here to keep it out of the page source.
-   ========================================================= */
 (function () {
   "use strict";
 
-  var INBOX = "rojidmendoza@gmail.com";
-  var ENDPOINT = "https://formsubmit.co/ajax/" + INBOX;
+  var ACCESS_KEY = "52a4fb5c-8655-418c-9544-16f0579aa1e0";
+  var ENDPOINT = "https://api.web3forms.com/submit";
+  var READY = !/PASTE-YOUR/.test(ACCESS_KEY);
 
   function send(data, opts) {
+    if (!READY) return Promise.reject(new Error("Web3Forms access key is not set in contact.js"));
+    data.access_key = ACCESS_KEY;
     return fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -22,7 +16,7 @@
       keepalive: !!(opts && opts.keepalive)
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (json) {
-        if (!res.ok || String(json.success) !== "true") {
+        if (!res.ok || json.success !== true) {
           throw new Error(json.message || "Request failed (" + res.status + ")");
         }
         return json;
@@ -89,10 +83,9 @@
         "Topic": v("topic"),
         "Message": v("message"),
         "Sent": manilaTime(),
-        "_subject": "Portfolio message: " + v("topic") + " from " + v("name"),
-        "_replyto": v("email"),
-        "_template": "table",
-        "_captcha": "false"
+        "subject": "Portfolio message: " + v("topic") + " from " + v("name"),
+        "from_name": "Rojid's Portfolio",
+        "replyto": v("email")
       };
 
       button.disabled = true;
@@ -123,7 +116,7 @@
     var forceTest = /[?&]notify-test\b/.test(location.search);
     var isLocal = location.protocol === "file:" || host === "localhost" || host === "127.0.0.1" || host === "";
     var isBot = navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|embedly/i.test(navigator.userAgent);
-    if (!forceTest && (isLocal || isBot)) return;
+    if (!READY || (!forceTest && (isLocal || isBot))) return;
 
     // One email per visitor per 12 hours, so refreshes don't flood the inbox
     var KEY = "visit-notified", GAP = 12 * 60 * 60 * 1000;
@@ -153,7 +146,7 @@
     // Wait a few seconds so link previews and instant bounces don't count
     setTimeout(function () {
       if (document.visibilityState === "hidden") return;
-      try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+      try { localStorage.setItem(KEY, String(Date.now())); } catch (e) { }
       send({
         "Event": "Someone opened your portfolio",
         "When": manilaTime(),
@@ -161,9 +154,8 @@
         "Came from": referrer(),
         "Device": device(),
         "Language": navigator.language || "-",
-        "_subject": "New portfolio visitor",
-        "_template": "table",
-        "_captcha": "false"
+        "subject": "New portfolio visitor",
+        "from_name": "Rojid's Portfolio"
       }, { keepalive: true }).catch(function (err) {
         if (window.console) console.warn("Visit notification:", err.message);
       });
