@@ -124,8 +124,10 @@
   var hudLinks = Array.prototype.slice.call(document.querySelectorAll(".hud__nav a"));
   var best = 0, ticking = false;
 
+  var hud = document.querySelector(".hud");
   function onScroll() {
     ticking = false;
+    if (hud) hud.classList.toggle("is-scrolled", window.scrollY > 24);
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var pct = max > 0 ? Math.min(1, window.scrollY / max) : 0;
     best = Math.max(best, Math.round(pct * 9999) * 10);

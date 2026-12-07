@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261207c" />
   <script>
     // Restore saved effect preferences before first paint (print dots start off)
     (function () {
@@ -44,25 +44,30 @@
   <!-- Top bar -->
   <header class="hud">
     <div class="hud__inner">
-      <div class="hud__left">
-        <a href="#home" class="hud__logo" aria-label="Rojid Mendoza, back to top"><span class="hud__mark" aria-hidden="true">R<b>M</b></span></a>
-        <span class="hud__name">Rojid S. Mendoza</span>
-      </div>
+      <a href="#home" class="hud__brand" aria-label="Rojid S. Mendoza, back to top">
+        <span class="hud__mark" aria-hidden="true">R<b>M</b></span>
+        <span class="hud__id">
+          <span class="hud__name">Rojid S. Mendoza</span>
+          <span class="hud__tag"><span class="dot" aria-hidden="true"></span>Open for internship</span>
+        </span>
+      </a>
 
       <nav class="hud__nav" aria-label="Main">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#certifications">Certifications</a>
-        <a href="#contact">Contact</a>
       </nav>
 
       <div class="hud__right">
-        <button type="button" class="vs-toggle" aria-pressed="true" title="Toggle background battles">FIGHTS <span>ON</span></button>
-        <button type="button" class="crt-toggle" aria-pressed="false" title="Toggle comic print dots">DOTS <span>OFF</span></button>
+        <div class="hud__fx" role="group" aria-label="Visual effects">
+          <button type="button" class="vs-toggle" aria-pressed="true" title="Toggle background battles">Fights <span>ON</span></button>
+          <button type="button" class="crt-toggle" aria-pressed="false" title="Toggle comic print dots">Dots <span>OFF</span></button>
+        </div>
+        <a href="contact.html" class="hud__cta">Hire Me</a>
         <button type="button" class="menu-btn" aria-expanded="false" aria-controls="pause-menu" aria-label="Open menu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
       </div>
-      <span class="hud__score" aria-hidden="true"><span class="hud__label">WEBS</span><span class="hud__value" id="score">000000</span></span>
+      <span class="hud__score" aria-hidden="true"><span class="hud__value" id="score">000000</span></span>
     </div>
   </header>
 
@@ -226,75 +231,76 @@
         </header>
 
         <div class="projects">
-          <!-- EduScholar: live site, whole card is a link -->
-          <article class="project project--live">
-            <div class="project__screen project__screen--shot">
-              <div class="thumb-shot">
-                <span class="thumb-poster__bar" aria-hidden="true"><i></i><i></i><i></i><b>eduscholar-app.vercel.app</b></span>
-                <img src="assets/eduscholar-thumb.jpg" alt="Homepage of the live EduScholar site" width="1200" height="638" loading="lazy" />
-              </div>
+          <!-- Featured: EduScholar (live site, whole card is a link) -->
+          <article class="project project--feature project--live">
+            <div class="project__shot">
+              <span class="thumb-poster__bar" aria-hidden="true"><i></i><i></i><i></i><b>eduscholar-app.vercel.app</b></span>
+              <img src="assets/eduscholar-thumb.jpg" alt="Homepage of the live EduScholar site" width="1200" height="638" loading="lazy" />
               <span class="live-badge"><span class="dot"></span>LIVE</span>
             </div>
             <div class="project__body">
-              <p class="project__meta"><span>OCT 2026</span><span>Bestlink College</span></p>
-              <h3 class="project__name"><a class="project__link" href="https://eduscholar-app.vercel.app/" target="_blank" rel="noopener">EduScholar: Education and Scholar Management System</a></h3>
+              <div class="project__top">
+                <span class="project__num">CASE #01</span>
+                <span class="project__date">Oct 2026 · Bestlink College</span>
+              </div>
+              <h3 class="project__name"><a class="project__link" href="https://eduscholar-app.vercel.app/" target="_blank" rel="noopener">EduScholar</a></h3>
+              <p class="project__sub">Education and Scholar Management System</p>
               <p class="project__role">Business Analyst &amp; Database Administrator</p>
               <ul class="objectives">
                 <li>Gathered and documented requirements for managing student and scholarship records.</li>
                 <li>Designed and maintained the MySQL database, writing SQL queries for data storage, retrieval and reporting.</li>
                 <li>Reviewed records and documents for accuracy, completeness and consistency.</li>
               </ul>
-              <ul class="chips" aria-label="Skills used"><li>MySQL</li><li>SQL</li><li>Requirements Gathering</li><li>Document Review</li></ul>
-              <span class="project__url">Visit the live site &#8599;</span>
+              <div class="project__foot">
+                <ul class="chips" aria-label="Skills used"><li>MySQL</li><li>SQL</li><li>Requirements Gathering</li><li>Document Review</li></ul>
+                <span class="project__url">Visit live site &#8599;</span>
+              </div>
             </div>
           </article>
 
           <article class="project">
-            <div class="project__screen project__screen--blue">
-              <svg class="project__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+            <div class="project__top">
+              <span class="project__num">CASE #02</span>
+              <span class="project__date">Sep 2025 · Bestlink</span>
             </div>
-            <div class="project__body">
-              <p class="project__meta"><span>SEP 2025</span><span>Bestlink College</span></p>
-              <h3 class="project__name">ICARUS: Travel and Tours Web System</h3>
-              <p class="project__role">Developer, Smart Supply Chain &amp; Procurement Module</p>
-              <ul class="objectives">
-                <li>Developed the supply chain and procurement module of the ICARUS travel and tours platform.</li>
-                <li>Built features in PHP and JavaScript with a Tailwind CSS interface, integrated with MySQL, and debugged issues to improve reliability.</li>
-              </ul>
-              <ul class="chips" aria-label="Skills used"><li>PHP</li><li>JavaScript</li><li>Tailwind CSS</li><li>MySQL</li></ul>
-            </div>
+            <h3 class="project__name">ICARUS</h3>
+            <p class="project__sub">Travel and Tours Web System</p>
+            <p class="project__role">Developer · Supply Chain &amp; Procurement Module</p>
+            <ul class="objectives">
+              <li>Developed the supply chain and procurement module of the ICARUS travel and tours platform.</li>
+              <li>Built features in PHP and JavaScript with a Tailwind CSS interface, integrated with MySQL, and debugged issues to improve reliability.</li>
+            </ul>
+            <ul class="chips" aria-label="Skills used"><li>PHP</li><li>JavaScript</li><li>Tailwind CSS</li><li>MySQL</li></ul>
           </article>
 
           <article class="project">
-            <div class="project__screen project__screen--red">
-              <svg class="project__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4.5v7l6-3.5z"/></svg>
+            <div class="project__top">
+              <span class="project__num">CASE #03</span>
+              <span class="project__date">Team project</span>
             </div>
-            <div class="project__body">
-              <p class="project__meta"><span>Team project</span></p>
-              <h3 class="project__name">Movie Streaming Web App</h3>
-              <p class="project__role">Developer</p>
-              <ul class="objectives">
-                <li>Developed a web application for browsing and streaming movies.</li>
-                <li>Built the front end with HTML, JavaScript and Tailwind CSS and the back end with PHP and MySQL.</li>
-              </ul>
-              <ul class="chips" aria-label="Skills used"><li>HTML</li><li>JavaScript</li><li>Tailwind CSS</li><li>PHP</li><li>MySQL</li></ul>
-            </div>
+            <h3 class="project__name">Movie Streaming</h3>
+            <p class="project__sub">Web Application</p>
+            <p class="project__role">Developer</p>
+            <ul class="objectives">
+              <li>Developed a web application for browsing and streaming movies.</li>
+              <li>Built the front end with HTML, JavaScript and Tailwind CSS and the back end with PHP and MySQL.</li>
+            </ul>
+            <ul class="chips" aria-label="Skills used"><li>HTML</li><li>JavaScript</li><li>Tailwind CSS</li><li>PHP</li><li>MySQL</li></ul>
           </article>
 
           <article class="project">
-            <div class="project__screen project__screen--blue">
-              <svg class="project__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v4H3zm1 6h16v12H4zm3 3v2h4v-2zm0 4v2h4v-2zm6-4v6h4v-6z"/></svg>
+            <div class="project__top">
+              <span class="project__num">CASE #04</span>
+              <span class="project__date">Nov 2024 · Bestlink</span>
             </div>
-            <div class="project__body">
-              <p class="project__meta"><span>NOV 2024</span><span>Bestlink College</span></p>
-              <h3 class="project__name">Point of Sale (POS) System</h3>
-              <p class="project__role">Project Manager</p>
-              <ul class="objectives">
-                <li>Led the team through planning, task assignment and milestone tracking to on-time delivery.</li>
-                <li>Coordinated requirements, testing and the final presentation, and oversaw the MySQL database design.</li>
-              </ul>
-              <ul class="chips" aria-label="Skills used"><li>Project Management</li><li>Database Design</li><li>MySQL</li><li>Testing</li></ul>
-            </div>
+            <h3 class="project__name">Point of Sale</h3>
+            <p class="project__sub">POS System</p>
+            <p class="project__role">Project Manager</p>
+            <ul class="objectives">
+              <li>Led the team through planning, task assignment and milestone tracking to on-time delivery.</li>
+              <li>Coordinated requirements, testing and the final presentation, and oversaw the MySQL database design.</li>
+            </ul>
+            <ul class="chips" aria-label="Skills used"><li>Project Management</li><li>Database Design</li><li>MySQL</li><li>Testing</li></ul>
           </article>
         </div>
       </div>
@@ -408,8 +414,8 @@
 
   <div class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js"></script>
-  <script src="fx.js"></script>
-  <script src="contact.js"></script>
+  <script src="script.js?v=20261207c"></script>
+  <script src="fx.js?v=20261207c"></script>
+  <script src="contact.js?v=20261207c"></script>
 </body>
 </html>
