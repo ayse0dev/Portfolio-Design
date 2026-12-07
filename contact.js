@@ -107,8 +107,8 @@
         .catch(function (err) {
           if (window.console) console.warn("Contact form:", err.message);
           setStatus("err",
-            "Couldn't send right now. Please email me directly at " +
-            '<a href="mailto:' + INBOX + '">' + INBOX + "</a>.");
+            "Couldn't send right now. Please try again in a moment, or reach out on " +
+            '<a href="https://www.facebook.com/rojid.mendoza.2024" target="_blank" rel="noopener">Facebook</a>.');
         })
         .then(function () {
           button.disabled = false;

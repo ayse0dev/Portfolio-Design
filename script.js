@@ -121,6 +121,7 @@
   var scoreEl = document.getElementById("score");
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".pause nav a"));
   var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  var hudLinks = Array.prototype.slice.call(document.querySelectorAll(".hud__nav a"));
   var best = 0, ticking = false;
 
   function onScroll() {
@@ -128,13 +129,15 @@
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var pct = max > 0 ? Math.min(1, window.scrollY / max) : 0;
     best = Math.max(best, Math.round(pct * 9999) * 10);
-    scoreEl.textContent = String(best).padStart(6, "0");
+    if (scoreEl) scoreEl.textContent = String(best).padStart(6, "0");
 
     var pos = window.scrollY + window.innerHeight * 0.35;
     var current = -1;
     sections.forEach(function (s, i) { if (s && s.offsetTop <= pos) current = i; });
     if (pct > 0.995) current = sections.length - 1;
     navLinks.forEach(function (a, i) { a.classList.toggle("is-active", i === current); });
+    var activeHref = current >= 0 ? navLinks[current].getAttribute("href") : "";
+    hudLinks.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === activeHref); });
   }
   window.addEventListener("scroll", function () {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
@@ -143,20 +146,6 @@
 
   /* ---------- Viewer (projects + certificates) ---------- */
   var groups = {
-    projects: [
-      {
-        big: "01",
-        title: "Campus Navigator",
-        sub: "Oct 2023 · Bestlink College of the Philippines",
-        desc: "A guide that helps students and visitors find their way around campus."
-      },
-      {
-        big: "02",
-        title: "Scholarship System",
-        sub: "May 2025 · Bestlink College of the Philippines",
-        desc: "A system for managing scholarship records and applications."
-      }
-    ],
     certs: [
       {
         title: "Digital Transformation in Information Management Associate Course",
@@ -209,6 +198,13 @@
       card.appendChild(el("span", "big", "CASE #" + item.big));
       card.appendChild(el("h4", null, item.title));
       card.appendChild(el("p", null, item.desc));
+      if (item.link) {
+        var visit = el("a", "px-btn", "VISIT LIVE SITE ↗");
+        visit.href = item.link;
+        visit.target = "_blank";
+        visit.rel = "noopener";
+        card.appendChild(visit);
+      }
       stage.appendChild(card);
     }
 
@@ -300,10 +296,10 @@
       [".section__kicker, .saves__title, .legend", "slide", 0, 0],
       [".section__title", "pow", 0, 120],
       [".term", "panel", 0, 150],
+      [".facts li", "pop", 90, 150],
       [".save", "panel", 110, 150],
-      [".quest", "panel", 140, 100],
-      [".level", "panel", 140, 100],
-      [".item", "pop", 45, 100],
+      [".project", "panel", 140, 100],
+      [".skillset", "panel", 120, 100],
       [".trophy", "panel", 160, 100],
       [".cta__lead, .cta__main > .px-btn", "panel", 120, 220],
       [".cta__bubble", "bubble", 0, 420]

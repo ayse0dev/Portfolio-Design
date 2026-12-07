@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Send a Message | Rojid S. Mendoza</title>
   <meta name="description" content="Send Rojid S. Mendoza a message about an IT internship, a CV request, or a project." />
-  <meta name="theme-color" content="#c8102e" />
+  <meta name="theme-color" content="#0d1330" />
   <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -16,7 +16,8 @@
   <script>
     // Keep the halftone dots preference from the main page
     (function () {
-      try { if (localStorage.getItem("crt") === "off") document.documentElement.classList.add("crt-off"); } catch (e) {}
+      try { if (localStorage.getItem("crt") !== "on") document.documentElement.classList.add("crt-off"); }
+      catch (e) { document.documentElement.classList.add("crt-off"); }
     })();
   </script>
 </head>
@@ -38,8 +39,8 @@
       <div class="wrap contact">
         <!-- Left: intro, status, other channels -->
         <div class="contact__info">
-          <p class="section__kicker">ISSUE #07 · Contact</p>
-          <h1 class="section__title">LET'S TEAM UP!</h1>
+          <p class="section__kicker">ISSUE #05 · Contact</p>
+          <h1 class="section__title">Let's Team Up!</h1>
           <p class="contact__lead">
             I'm currently looking for an IT internship. Whether you have a slot to offer, a project
             in mind, or want to request my CV, send me a message and I'll get back to you as soon as I can.
@@ -55,9 +56,9 @@
 
           <p class="channels__title">OTHER CHANNELS</p>
           <ul class="channels">
-            <li><span>Email</span><a href="mailto:rojidmendoza@gmail.com">rojidmendoza@gmail.com &#8599;</a></li>
-            <li><span>Phone</span><a href="tel:+639671974227">+63 967 197 4227 &#8599;</a></li>
-            <li><span>Base</span><span class="channels__value">Quezon City, PH</span></li>
+            <li><span>GitHub</span><a href="https://github.com/Rojj388" target="_blank" rel="noopener">github.com/Rojj388 &#8599;</a></li>
+            <li><span>Facebook</span><a href="https://www.facebook.com/rojid.mendoza.2024" target="_blank" rel="noopener">Rojid Mendoza &#8599;</a></li>
+            <li><span>Based in</span><span class="channels__value">Quezon City, PH</span></li>
           </ul>
         </div>
 

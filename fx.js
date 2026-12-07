@@ -219,7 +219,7 @@
   }
 
   // Only start a fight over empty background, not on top of text or cards
-  var OPEN_AREAS = "html, body, main, section, .wrap, .hero__grid, .about, .quests, .levels, .items, .trophies, .grid-floor, .skyline, .section__head, .saves, .cta, .cta__main, .hero__web";
+  var OPEN_AREAS = "html, body, main, section, .wrap, .hero__grid, .about, .projects, .skillsets, .facts, .trophies, .skyline, .section__head, .saves, .cta, .cta__main, .hero__web";
   function isClear(cx, ground) {
     var xs = [-30, -15, 0, 15, 30], ys = [-20, -10, 0];
     for (var i = 0; i < xs.length; i++) {
