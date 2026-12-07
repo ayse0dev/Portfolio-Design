@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261207c" />
+  <link rel="stylesheet" href="styles.css?v=20261207d" />
   <script>
     // Restore saved effect preferences before first paint (print dots start off)
     (function () {
@@ -171,54 +171,69 @@
         </header>
 
         <div class="about">
-          <div class="term">
-            <div class="term__bar"><span>THE STORY SO FAR&hellip;</span><span class="term__dots" aria-hidden="true">&#9733;</span></div>
-            <div class="term__body">
-              <p>
-                I'm a BS Information Technology student who enjoys the whole path of a system:
-                understanding what people need, designing the data behind it, and building the
-                screens they use.
-              </p>
-              <p>
-                Across four team projects I've worn different hats. I've been a <mark>project manager</mark>
-                keeping a team on schedule, a <mark>developer</mark> building features in PHP and JavaScript, and a
-                <mark>business analyst and database administrator</mark> gathering requirements and designing MySQL databases.
-              </p>
-              <p>
-                My background in Accounting and Business Management helps me see the business side of
-                every system. Now I'm looking for an <mark>IT internship</mark> where I can learn from
-                experienced people and contribute to real work.
-              </p>
-            </div>
+          <div class="about__intro">
+            <p class="about__lead">
+              I'm a <strong>BS Information Technology student</strong> who enjoys the whole path of a system:
+              understanding what people need, designing the data behind it, and building the screens they use.
+            </p>
+            <p class="about__text">
+              My background in Accounting and Business Management helps me see the business side of every system.
+              Now I'm looking for an <mark>IT internship</mark> where I can learn from experienced people and contribute to real work.
+            </p>
           </div>
-
-          <div class="saves">
-            <ul class="facts" aria-label="At a glance">
-              <li><b>4</b><span>team projects</span></li>
-              <li><b>3</b><span>roles: PM, Dev, BA/DBA</span></li>
-              <li><b>2</b><span>certifications</span></li>
-            </ul>
-
-            <h3 class="saves__title">Education</h3>
-            <ol class="saves__list">
-              <li class="save save--active">
-                <span class="save__name">BS Information Technology</span>
-                <span class="save__meta">Bestlink College of the Philippines</span>
-                <span class="save__foot"><span class="pill pill--green">CURRENTLY ENROLLED</span></span>
-              </li>
-              <li class="save">
-                <span class="save__name">Accounting and Business Management</span>
-                <span class="save__meta">Dr. Carlos S. Lanting College</span>
-                <span class="save__foot"><span>Last attended 2023</span></span>
-              </li>
-              <li class="save">
-                <span class="save__name">High School</span>
-                <span class="save__meta">Holy Child Academy</span>
-                <span class="save__foot"><span>Completed 2019</span></span>
-              </li>
-            </ol>
-          </div>
+          <ul class="facts" aria-label="At a glance">
+            <li><b>4</b><span>Team projects</span></li>
+            <li><b>4</b><span>Roles held</span></li>
+            <li><b>2</b><span>Certifications</span></li>
+          </ul>
         </div>
+
+        <h3 class="about__sub">What I bring to a team</h3>
+        <ul class="roles">
+          <li class="role">
+            <svg class="role__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v2h5v14H4V6h5zm2 0v2h2V4zM7 10v2h10v-2zm0 4v2h7v-2z"/></svg>
+            <h4 class="role__name">Business Analyst</h4>
+            <p class="role__text">Gathers and documents requirements, and reviews records for accuracy and completeness.</p>
+            <span class="role__where">EduScholar</span>
+          </li>
+          <li class="role">
+            <svg class="role__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4.4 0 8 1.3 8 3v12c0 1.7-3.6 3-8 3s-8-1.3-8-3V6c0-1.7 3.6-3 8-3zm0 2C8.1 5 6 6 6 6.5S8.1 8 12 8s6-1 6-1.5S15.9 5 12 5zM6 9.2V12c0 .5 2.1 1.5 6 1.5s6-1 6-1.5V9.2c-1.5.6-3.6.8-6 .8s-4.5-.2-6-.8zm0 5.5V18c0 .5 2.1 1.5 6 1.5s6-1 6-1.5v-3.3c-1.5.6-3.6.8-6 .8s-4.5-.2-6-.8z"/></svg>
+            <h4 class="role__name">Database Administrator</h4>
+            <p class="role__text">Designs and maintains MySQL databases and writes SQL for storage, retrieval and reports.</p>
+            <span class="role__where">EduScholar · POS</span>
+          </li>
+          <li class="role">
+            <svg class="role__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6 4 12l4.6-4.6L10 8.8 6.8 12l3.2 3.2zm6.8 0L14 15.2l3.2-3.2L14 8.8l1.4-1.4L20 12z"/></svg>
+            <h4 class="role__name">Web Developer</h4>
+            <p class="role__text">Builds features with PHP, JavaScript, HTML and Tailwind CSS, and debugs issues.</p>
+            <span class="role__where">ICARUS · Movie Streaming</span>
+          </li>
+          <li class="role">
+            <svg class="role__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5zm6.3 9.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4z"/></svg>
+            <h4 class="role__name">Project Manager</h4>
+            <p class="role__text">Plans tasks, tracks milestones and coordinates testing to deliver on time.</p>
+            <span class="role__where">POS System</span>
+          </li>
+        </ul>
+
+        <h3 class="about__sub">Education</h3>
+        <ol class="edu">
+          <li class="edu__item edu__item--now">
+            <span class="edu__when"><span class="dot" aria-hidden="true"></span>Currently enrolled</span>
+            <span class="edu__name">BS Information Technology</span>
+            <span class="edu__school">Bestlink College of the Philippines</span>
+          </li>
+          <li class="edu__item">
+            <span class="edu__when">Last attended 2023</span>
+            <span class="edu__name">Accounting and Business Management</span>
+            <span class="edu__school">Dr. Carlos S. Lanting College</span>
+          </li>
+          <li class="edu__item">
+            <span class="edu__when">Completed 2019</span>
+            <span class="edu__name">High School</span>
+            <span class="edu__school">Holy Child Academy</span>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -414,8 +429,8 @@
 
   <div class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=20261207c"></script>
-  <script src="fx.js?v=20261207c"></script>
-  <script src="contact.js?v=20261207c"></script>
+  <script src="script.js?v=20261207d"></script>
+  <script src="fx.js?v=20261207d"></script>
+  <script src="contact.js?v=20261207d"></script>
 </body>
 </html>
